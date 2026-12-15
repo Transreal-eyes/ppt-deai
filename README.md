@@ -1,5 +1,11 @@
 # ppt-deai · 给 AI 生成的 PPT 去 AI 味
 
+[![release](https://img.shields.io/github/v/release/Transreal-eyes/ppt-deai?color=1f1f1f)](https://github.com/Transreal-eyes/ppt-deai/releases)
+[![license](https://img.shields.io/badge/license-MIT%20%2B%20CC%20BY--NC-1f1f1f)](NOTICE.md)
+[![python](https://img.shields.io/badge/python-3.8%2B%20stdlib-1f1f1f)](scripts/audit.py)
+
+![ppt-deai](docs/assets/banner.png)
+
 一个可以直接装进 AI Agent 的开源 Skill：**让 AI 做 PPT 时就避开那股"AI 味"，或者把已经做歪的 PPT 体检、出报告、最小改写、复测。**
 
 不是"换个好看模板"的皮肤工程。它管四层：
@@ -31,6 +37,16 @@ git clone https://github.com/Transreal-eyes/ppt-deai.git
 ```
 
 详细步骤见 **[下载与安装教程](docs/install.md)**，用法见 **[使用教程](docs/usage.md)**。
+
+### 三种装法
+
+| 方式 | 命令 | 适合 |
+|---|---|---|
+| git clone | `git clone https://github.com/Transreal-eyes/ppt-deai.git` | 想 `git pull` 持续更新 |
+| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.0.0.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.0.0/ppt-deai-v1.0.0.zip) 解压 | 没装 git |
+| 只要脚本 | `curl -L -o audit.py https://raw.githubusercontent.com/Transreal-eyes/ppt-deai/main/scripts/audit.py` | 只想扫文件 |
+
+国内网络可用镜像前缀：把 `https://github.com/...` 换成 `https://ghproxy.net/https://github.com/...`。
 
 ## 体检脚本
 
@@ -90,6 +106,14 @@ ppt-deai/
 **F · 修复**：跑 audit 存 JSON → 出改前报告并**停下等用户回复** → 最小改写（文案→版式→叙事）→ 复测出前后对比。
 
 四条改写铁律：**最小改动、信息守恒、不制造参差、结构不动**。
+
+## 它不做什么
+
+- **不是 AI 检测器**。报告里的"AI 味"是写作与设计痕迹，不能用来判断某份材料是不是 AI 写的，更不能拿来指认作者。
+- **不替你想内容**。缺数据就留 `[待补：xxx]`，不会给你编一个"提升 300%"。
+- **不追求"更像人随手写的"**。故意打乱句长、拆碎段落、加语气词，是另一种 AI 味。
+- **不做纯视觉炫技**。花哨动效、渐变光效、玻璃拟态，先过不了 `anti-slop.md` 那一关。
+- **判不了的东西就明说**。留白比例、是否对齐网格、图片有没有拉伸、标题是不是结论句，脚本扫不出来，靠逐页看图或人来定。
 
 ## 规则从哪来
 
