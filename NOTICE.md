@@ -1,7 +1,7 @@
 # 来源、许可与致谢
 
 本 skill 是由五个开源项目融合改写而成的合成作品：规则思想、阈值、流程来自下列仓库，文本与脚本为本次重新撰写。
-v1.1 起另有一个**可选底层模板底座**（GordenPPTSkill，不随本仓库分发）。
+v1.1 起另有一个**可选底层模板底座**（GordenPPTSkill，不随本仓库分发）；v1.2 起补入实拍 / 图库配图规范，并收入一份示例 deck（`docs/demo/`）。
 
 | 来源仓库 | 作者 | 许可证 | 借鉴了什么 |
 |---|---|---|---|
@@ -20,8 +20,10 @@ v1.1 起另有一个**可选底层模板底座**（GordenPPTSkill，不随本仓
 - 统计数字（3.4×、3.8× 等）出自 lieflat 的两轮实测语料，是研究参照，不是对某篇文本的作者身份判定。
 - **GordenPPTSkill 的模板**：`templates/<slug>/template.pptx` 与 `preview.png` 的版权属于原模板作者（来源为公开模板分享渠道），仅限个人学习研究、禁止商用；GordenPPTSkill 的维护者不持有其商业授权。ppt-deai 只在用户本机运行 `scripts/gorden.py fetch` 时从原仓库下载，不在本仓库或任何 release 附件里打包它们。商用前请自行联系原作者授权。
 - `assets/font-pairings.json` 只记录字体名称与公开下载地址，不包含任何字体文件。各字体的授权以字体官方页面为准（OFL-1.1 / 系统自带 / 各自免费商用声明）。
+- `docs/demo/` 示例 deck 的两张实拍来自 Pexels（Brett Sayles #3724811、Lisa Fotios #1942489），遵循 Pexels License（免费可商用、可修改；已在图注 / 页脚署名），详见 `docs/demo/SOURCES.md`；两张 riso 插画为 AI 生成，其余文案与版式为原创，随本仓库 MIT。
 
 ## 修改记录
 
+- v1.2.0（2026-12-17）：`references/visuals.md` 补实拍 / 图库配图流程（取材、统一调色、署名、分表台账）；新增示例 deck `docs/demo/`（10 页，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生图表，audit 100/100）；更新 `SKILL.md` / `README.md` 与 `/docs/usage.md`。脚本未改。
 - v1.1.0（2026-12-16）：新增字体配对库（12 套，`references/typography.md` + `scripts/fonts.py`）、配图系统（`references/visuals.md` + `scripts/art.py`）、GordenPPTSkill 底层模板桥接（`references/template-packs.md` + `scripts/gorden.py`）。
 - v1.0.0（2026-12-15）：首次融合五个仓库，加入零依赖审计脚本 `scripts/audit.py` 与设计系统模板。

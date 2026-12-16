@@ -38,6 +38,11 @@
 - **配图系统**：`references/visuals.md`（配额、六种图位及英寸坐标、来源决策表、AI 生图六段式 prompt 与四个图位模板、素材台账、自检）+ `scripts/art.py`（cover/contain 自动裁切落位、蒙版压字、放底层、alt 文本）。
 - **模板底座桥接**：`scripts/gorden.py` + `references/template-packs.md`（含许可边界）；`SKILL.md` 新增 Step 1.5，速查 15 条扩成 17 条（第 12、14、17 条为字体与配图）。
 
+## v1.2 的新增
+
+- **实拍 / 图库配图流程**：`references/visuals.md` §3 补「实拍 / 图库照片（Pexels 等）：取材、统一处理、署名」——按题材搜物件与动作、同一套低饱和暖调参数、图注写「实拍图：… Pexels / 作者」、`assets/SOURCES.md` 实拍与 AI 分表。
+- **示例 deck**：`docs/demo/` 收录 10 页项目介绍 `ppt-deai-intro.pptx` 与 `design-system.md`、`SOURCES.md`、`polish-log.md`——G 工作流 + `editorial-song` 字体配对 + 实拍 / AI 混合配图的对照样本，`audit.py` 100/100。
+
 ## v1.0 融合时的新增（五个仓库里都没有的）
 
 - `scripts/audit.py`：零依赖（仅标准库）体检脚本，直接解析 `.pptx` 的 `ppt/slides/slide*.xml`，也支持 `.html` / `.md` / `.txt`；输出分级命中 + 版式指标 + 启发式风险分。

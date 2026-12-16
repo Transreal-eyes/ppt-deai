@@ -23,6 +23,13 @@
 - **配图**：配额（≥8 页 deck：主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%）+ 六种图位（全出血 / 右半出血 / 半版 / 通栏 / 方图 / 淡水印）+ AI 生图六段式 prompt + 来源台账；`scripts/art.py` 把图按图位 cover 裁切放进 pptx，不拉伸。详见 [references/visuals.md](references/visuals.md)。
 - **底层模板底座（可选）**：把 [GordenSun/GordenPPTSkill](https://github.com/GordenSun/GordenPPTSkill) 的 21 套中文成品模板当版式骨架——`scripts/gorden.py` 按需从原仓库拉到你本机（不随本仓库分发），选模板 → 槽位换字 → 再走字体 / 配图 / 体检。详见 [references/template-packs.md](references/template-packs.md)。
 
+## v1.2 新增：实拍图库配图 + 一份示例 deck
+
+- **实拍 / 图库照片怎么用**：真实物件、手、现场优先 Pexels / Unsplash / Wikimedia 实拍，别拿 AI 图冒充；`references/visuals.md` 补了取材、统一调色（去环境色、降饱和 0.55、暖白平衡、色阶压缩）、署名（图注写「实拍图：… Pexels / 作者」）与分表台账的完整流程。
+- **示例 deck**：[docs/demo/ppt-deai-intro.pptx](docs/demo/ppt-deai-intro.pptx)——用本 skill 的 G 工作流做的 10 页项目介绍：2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生图表，`audit.py` 100/100；配套 [设计系统](docs/demo/design-system.md)、[素材台账](docs/demo/SOURCES.md)、[5 轮打磨日志](docs/demo/polish-log.md)。
+
+![示例 deck 封面](docs/demo/preview-cover.png)
+
 ## 为什么值得用
 
 - **规则是带数字的**，不是"要简洁大气"：留白 ≥40%、每页 ≤4 档字号、一页视觉块 3–5、data-ink ≥80%、正文对比度 ≥4.5:1、全 deck 一个 accent、纯文字页 ≤60%。
@@ -56,7 +63,7 @@ python scripts/gorden.py list       # 21 套模板速查
 | 方式 | 命令 | 适合 |
 |---|---|---|
 | git clone | `git clone https://github.com/Transreal-eyes/ppt-deai.git` | 想 `git pull` 持续更新 |
-| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.1.0.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.1.0/ppt-deai-v1.1.0.zip) 解压 | 没装 git |
+| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.2.0.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.2.0/ppt-deai-v1.2.0.zip) 解压 | 没装 git |
 | 只要脚本 | `curl -L -o audit.py https://raw.githubusercontent.com/Transreal-eyes/ppt-deai/main/scripts/audit.py` | 只想扫文件 |
 
 国内网络可用镜像前缀：把 `https://github.com/...` 换成 `https://ghproxy.net/https://github.com/...`。
@@ -107,14 +114,16 @@ ppt-deai/
 ├── SKILL.md                    # 主入口：G 生成（7 步，含 Step 1.5 选底座）/ F 修复 + 17 条速查
 ├── docs/
 │   ├── install.md              # 下载与安装教程
-│   └── usage.md                # 使用教程（含字体、配图、模板底座示例）
+│   ├── usage.md                # 使用教程（含字体、配图、模板底座示例）
+│   ├── assets/banner.png       # README 顶部横幅
+│   └── demo/                   # 示例 deck：ppt-deai-intro.pptx + 设计系统 / 素材台账 / 打磨日志
 ├── references/
 │   ├── design-principles.md    # 20+ 条带数字的幻灯片硬规则
 │   ├── style-systems.md        # 4 套风格系统 + 9 套主题色
 │   ├── anti-slop.md            # 视觉层 AI 味症状表与处方
 │   ├── copy-deai.md            # 文案层规则 + X 级禁改清单
 │   ├── typography.md           # v1.1 字体配对、字号阶梯、装字与可移植
-│   ├── visuals.md              # v1.1 配图配额、六种图位、生图 prompt、来源台账
+│   ├── visuals.md              # v1.1–1.2 配图配额、六种图位、生图 prompt、实拍图库、来源台账
 │   ├── template-packs.md       # v1.1 GordenPPTSkill 底层模板怎么选 / 怎么接 / 许可
 │   ├── pptx-delivery.md        # PPTX 可编辑性与交付纪律
 │   └── audit-checklist.md      # 红/黄/提示三级终检清单
@@ -167,6 +176,7 @@ ppt-deai/
 
 ## 参考
 
+- 示例 deck：[docs/demo/README.md](docs/demo/README.md)
 - 使用教程：[docs/usage.md](docs/usage.md)
 - 安装教程：[docs/install.md](docs/install.md)
 - 更新记录：[CHANGELOG.md](CHANGELOG.md)

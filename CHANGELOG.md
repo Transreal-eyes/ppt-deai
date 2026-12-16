@@ -1,5 +1,21 @@
 # 更新记录
 
+## v1.2.0 — 2026-12-17
+
+把「实拍 / 图库配图」从一句原则补成可执行的流程，并收进一份用本 skill 做出来的示例 deck。
+
+**新增 · 实拍 / 图库配图**
+- `references/visuals.md` §3 新增「实拍 / 图库照片（Pexels 等）：取材、统一处理、署名」：按题材搜物件与动作，避开商务摆拍、带水印图库预览图与无关正脸；统一调色参数（冲突色相单独去饱和、整体降饱和 ~0.55、暖白平衡、色阶压缩黑 20 白 244，不做双色调海报化）；1:1 裁切先定中心；图注写「实拍图：… Pexels / 作者」，封面放不下就写页脚；`assets/SOURCES.md` 把「实拍 / 图库」与「AI 生成」分两张表，逐张记作者、链接、许可、处理。
+- `references/visuals.md` §5 图注与 §7 自检补实拍署名与「不把实拍和 AI 图混标」检查项。
+- `SKILL.md`：G 工作流 Step 4 配图补实拍取材 / 调色 / 图注写法；文件导览加示例 deck；description 加「实拍图库」；版本 → 1.2.0。
+
+**新增 · 示例 deck（`docs/demo/`）**
+- `docs/demo/ppt-deai-intro.pptx`：10 页项目介绍，用 G 工作流 + `editorial-song` 字体配对做出；2 张 Pexels 实拍（P1 印刷纸卷 / Brett Sayles、P10 手捏印相 / Lisa Fotios）+ 2 张 AI riso 插画（P3 四层、P9 五源）+ 1 张原生条形图；`audit.py` 100/100（0 红 0 黄 0 提示），约 0.99 MB。
+- 过程物：`design-system.md`、`SOURCES.md`（逐张作者 / 链接 / 许可 / 处理）、`polish-log.md`（5 轮）、`preview-cover.png`、`README.md`（案例说明）。
+
+**兼容性**
+- 未改任何脚本；`audit.py` / `fonts.py` / `art.py` / `gorden.py` 的命令行与输出口径不变，原有 deck 无需迁移。
+
 ## v1.1.0 — 2026-12-16
 
 补上"人味"最缺的两块：**字体**与**配图**；并把 GordenPPTSkill 的 21 套中文模板接成可选底层模板底座。

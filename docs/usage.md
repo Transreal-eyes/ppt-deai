@@ -179,7 +179,7 @@ Agent 的动作（详见 `references/visuals.md`）：
    | T 方图侧栏 | `9.45,1.9,3.2,3.2` | 正文右配 1:1 方图 |
    | W 淡水印 | `0,0,13.333,7.5` + `--scrim F7F5F0:88` | 底纹 |
 
-3. **选来源**：真实产品 / 界面 / 人物 → 实拍或截图（`image_search` 或自截）；抽象概念 / 氛围 → AI 生图（六段式 prompt，全 deck 同一图风、同一组色值）；数据 → 原生图表；流程 → 原生图示；没有 → 诚实占位 `[待补图：xxx]`。
+3. **选来源**：真实产品 / 界面 / 人物 → 实拍或截图（`image_search` 或自截）；实拍 / 图库图按 `visuals.md` §3 的流程走——选物件与动作、统一降饱和暖调、图注写「实拍图：… Pexels / 作者」；抽象概念 / 氛围 → AI 生图（六段式 prompt，全 deck 同一图风、同一组色值）；数据 → 原生图表；流程 → 原生图示；没有 → 诚实占位 `[待补图：xxx]`。
 4. **落位**（cover 自动裁切，不拉伸）：
 
 ```bash
@@ -190,7 +190,7 @@ python scripts/art.py add deck.pptx --slide 4 --image assets/p04.png \
 python scripts/art.py info deck.pptx     # 看每页图片落位
 ```
 
-5. **登记台账** `assets/SOURCES.md`：页 / 文件 / 类型（实拍 / 截图 / AI 生成）/ 来源 / 许可 / 处理。AI 生成的图不能冒充真实照片，台账里标 `AI 生成`。
+5. **登记台账** `assets/SOURCES.md`：把「实拍 / 图库（作者、链接、许可、处理）」与「AI 生成」分两张表登记，AI 生成的图不能冒充真实照片，实拍也不标成 AI。
 
 ### 3. 底层模板：GordenPPTSkill 的 21 套中文模板
 
@@ -227,6 +227,10 @@ python scripts/fonts.py check 骨架.pptx              # 模板多半全篇微�
 - `max_chars` 是软容量：超了改写，别加省略号截断，也别改字号。
 - 模板只给骨架：**文案、字体、配图、体检、打磨环照样全走一遍**，否则只是"换了套默认模板"。
 - 许可：模板素材是第三方作者版权，仅限个人学习研究、**禁止商用**；ppt-deai 不打包、不再分发。详见 `references/template-packs.md` §1 与 `NOTICE.md`。
+
+### 4. 示例 deck：`docs/demo/`
+
+想先看成品长什么样：[docs/demo/ppt-deai-intro.pptx](demo/ppt-deai-intro.pptx)——10 页项目介绍，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生条形图，`audit.py` 100/100。配套 [design-system.md](demo/design-system.md)、[SOURCES.md](demo/SOURCES.md)、[polish-log.md](demo/polish-log.md) 展示了从设计系统到 5 轮打磨环的全过程，说明见 [demo/README.md](demo/README.md)。
 
 ---
 

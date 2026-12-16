@@ -11,6 +11,7 @@ audit-before.json
 audit-after.json
 slides-text.md
 polish-log.md
+!docs/demo/polish-log.md
 
 # 系统 / 编辑器
 .DS_Store

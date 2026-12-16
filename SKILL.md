@@ -1,9 +1,9 @@
 ---
 name: ppt-deai
-description: 给 AI 生成的 PPT 去 AI 味。两种用法——①生成时就避开 AI 味：从素材做出不像 AI 做的原生可编辑 PPTX 或 HTML deck，带字体配对（12 套）与配图能力（图位/生图 prompt/来源台账），可选 GordenPPTSkill 二十套中文模板当底层版式库；②对已有的 .pptx / .html / 大纲文本做体检、改前报告与最小改写。覆盖文案、版式、叙事、交付四层，附零依赖审计脚本 scripts/audit.py。触发词：去PPT味、PPT去AI味、AI做的PPT太假、PPT太人机、配图、字体、PPT改文案、PPT版式优化、deck、幻灯片、汇报材料。
+description: 给 AI 生成的 PPT 去 AI 味。两种用法——①生成时就避开 AI 味：从素材做出不像 AI 做的原生可编辑 PPTX 或 HTML deck，带字体配对（12 套）与配图能力（图位/生图 prompt/实拍图库/来源台账），可选 GordenPPTSkill 二十套中文模板当底层版式库；②对已有的 .pptx / .html / 大纲文本做体检、改前报告与最小改写。覆盖文案、版式、叙事、交付四层，附零依赖审计脚本 scripts/audit.py。触发词：去PPT味、PPT去AI味、AI做的PPT太假、PPT太人机、配图、字体、PPT改文案、PPT版式优化、deck、幻灯片、汇报材料。
 metadata:
-  version: "1.1.0"
-  origin: 融合自 power-design / huashu-design / ppt-master / dsh-guizang-design / lieflat-less-ai-tone；v1.1 接入 GordenPPTSkill 作为可选底层模板底座，详见 NOTICE.md
+  version: "1.2.0"
+  origin: 融合自 power-design / huashu-design / ppt-master / dsh-guizang-design / lieflat-less-ai-tone；v1.1 接入 GordenPPTSkill 作为可选底层模板底座；v1.2 补实拍/图库配图规范与示例 deck，详见 NOTICE.md
 ---
 
 # PPT 去 AI 味
@@ -68,7 +68,7 @@ AI 味不是"丑"，是**默认值**：不主动做选择，模型就会滑回�
 - 数据页不默认"三个大数字＋柱状图"：先问这组数字说的是比例 / 变化 / 构成 / 对比 / 规模里的哪一种，再选呈现。
 - 写文案时同步过 `references/copy-deai.md` 的红线。
 - **字体**：display 与 body 分两套写（`a:latin` 西文字体、`a:ea` 中文字体，见 `typography.md` §3）；同一页不出现第三种字体声音。
-- **配图**：按 `visuals.md` 的配额（≥8 页 deck：主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%、不连排 3 页纯文字）。真实对象找实拍/截图，抽象概念走 AI 生图（六段式 prompt + 全 deck 同一图风），数据走原生图表，流程走原生图示。图片进 pptx 一律用 `python scripts/art.py add … --box …`（cover 自动裁切，不拉伸；叠字加 `--scrim`）；每张外部图登记进 `assets/SOURCES.md`。
+- **配图**：按 `visuals.md` 的配额（≥8 页 deck：主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%、不连排 3 页纯文字）。真实对象找实拍/截图（实拍/图库按 `visuals.md` 取材、统一调色，图注写「实拍图：… Pexels / 作者」），抽象概念走 AI 生图（六段式 prompt + 全 deck 同一图风），数据走原生图表，流程走原生图示。图片进 pptx 一律用 `python scripts/art.py add … --box …`（cover 自动裁切，不拉伸；叠字加 `--scrim`）；每张外部图登记进 `assets/SOURCES.md`。
 - 产出原生可编辑 `.pptx`（或 HTML deck），遵守 `references/pptx-delivery.md`：真文本框、真形状、真图表，不交付整页截图。
 
 **Step 5 · 打磨环（渲染 → 看 → 改）**
@@ -151,7 +151,7 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 | 视觉层 AI 味症状表与处方 | `references/anti-slop.md` |
 | 文案层去 AI 味规则（含 X 级禁改清单） | `references/copy-deai.md` |
 | **字体配对、装字、可移植、字号阶梯** | `references/typography.md` ＋ `assets/font-pairings.json` |
-| **配图配额、六种图位、生图 prompt、来源台账** | `references/visuals.md` |
+| **配图配额、六种图位、生图 prompt、实拍图库、来源台账** | `references/visuals.md` |
 | **GordenPPTSkill 21 套底层模板怎么选、怎么接、许可边界** | `references/template-packs.md` |
 | PPTX 交付与可编辑性纪律 | `references/pptx-delivery.md` |
 | 终检清单（红 / 黄 / 提示分级） | `references/audit-checklist.md` |
@@ -160,6 +160,7 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 | 配图落位（cover/contain、蒙版、底层） | `scripts/art.py`（需 python-pptx） |
 | 底层模板桥接（fetch / list / show / build） | `scripts/gorden.py` |
 | 设计系统模板 | `templates/design-system.md` |
+| 跑通的示例 deck（10 页，实拍 + AI 混合配图，体检 100） | `docs/demo/README.md` |
 | 来源、许可与致谢 | `NOTICE.md` |
 
 ## 不要做什么
