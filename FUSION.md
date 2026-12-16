@@ -29,8 +29,16 @@
 | | 改写六原则（最小改动、信息守恒、不制造参差、结构不动、先读风格参考、三查） | `references/copy-deai.md` §一；`SKILL.md` F 模式 |
 | | "先检测→改前报告→等用户回复→改写→复测前后对比"的流程 | `SKILL.md` F 模式；`audit-before.json` / `audit-after.json` |
 | | 人审区（比喻贴切度、拟人喻体、凑数案例、参差质量） | `references/copy-deai.md` §六 |
+| **GordenPPTSkill**（v1.1，可选底层模板） | 21 套中文 PPT 成品模板（选页 + 槽位换字的编辑模型、detail.json 的 slot / capacity / type_scale 结构） | `references/template-packs.md`；`scripts/gorden.py` 桥接（fetch / list / show / build），模板文件不随本仓库分发 |
+| | 从 21 套模板里按场景 / 规模 / 主色选骨架的做法 → "选底座"一步 | `SKILL.md` Step 1.5；`template-packs.md` §3 |
 
-## 本次融合时的新增（五个仓库里都没有的）
+## v1.1 的新增（来源与五个仓库里都没有的）
+
+- **字体系统**：`references/typography.md` + `assets/font-pairings.json`（12 套 display / body / mono 配对，只用预装或 OFL / 免费商用字体）+ `scripts/fonts.py`（list / plan / check / sources）。核心规则"display 与 body 必须是两种声音、全 deck ≤3 个 typeface、交付前扫字体"。
+- **配图系统**：`references/visuals.md`（配额、六种图位及英寸坐标、来源决策表、AI 生图六段式 prompt 与四个图位模板、素材台账、自检）+ `scripts/art.py`（cover/contain 自动裁切落位、蒙版压字、放底层、alt 文本）。
+- **模板底座桥接**：`scripts/gorden.py` + `references/template-packs.md`（含许可边界）；`SKILL.md` 新增 Step 1.5，速查 15 条扩成 17 条（第 12、14、17 条为字体与配图）。
+
+## v1.0 融合时的新增（五个仓库里都没有的）
 
 - `scripts/audit.py`：零依赖（仅标准库）体检脚本，直接解析 `.pptx` 的 `ppt/slides/slide*.xml`，也支持 `.html` / `.md` / `.txt`；输出分级命中 + 版式指标 + 启发式风险分。
 - 幻灯片版"行动式标题"改写示例表；PPT 专属的红/黄/提示三级终检清单。

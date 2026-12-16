@@ -1,5 +1,28 @@
 # 更新记录
 
+## v1.1.0 — 2026-12-16
+
+补上"人味"最缺的两块：**字体**与**配图**；并把 GordenPPTSkill 的 21 套中文模板接成可选底层模板底座。
+
+**新增 · 字体**
+- `references/typography.md`：三条硬规矩（≤3 个 typeface、display 与 body 必须是两种声音、字体必须装在目标机）、12 套 pairing 表、字号阶梯、python-pptx 中西分家写法、装字与可移植、反模式。
+- `assets/font-pairings.json`：12 套 pairing（editorial-song / stzhong-paper / yaoti-weekly / kaiti-notes / swiss-din / keynote-hei / consulting-bold / academic-cambria / retro-cooper / mono-tech / dengxian-min / humanist-gill）＋可装的开源/免费商用字体清单。
+- `scripts/fonts.py`：`list` / `plan <id>` / `check <pptx>` / `sources`；直接读 pptx 里的 typeface，对照本机已装字体报缺。
+
+**新增 · 配图**
+- `references/visuals.md`：配额（≥8 页 deck 主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%、不连排 3 页纯文字）、六种图位 F/R/S/B/T/W 及英寸坐标、来源决策表、AI 生图六段式 prompt 与四个图位模板、落位与压字纪律、`assets/SOURCES.md` 台账、自检。
+- `scripts/art.py`：给 pptx 指定页指定 box 放图，`cover`/`contain` 自动裁切不拉伸；`--scrim` 蒙版压字、`--back` 置底、`--alt` 描述、`--out` 另存。
+
+**新增 · 底层模板底座（GordenPPTSkill）**
+- `scripts/gorden.py`：`fetch`（从原仓库拉取到 `~/.ppt-deai/packs/GordenPPTSkill`，支持 `--only` 与多通道镜像）/ `status` / `list` / `show <slug>` / `build <slug> edits.json out.pptx` / `render`。
+- `references/template-packs.md`：许可边界（模板素材第三方版权、非商业、不随本仓库分发）、21 套模板速查、`edits.json` 最小 schema、接入 G 工作流的 Step 1.5、什么时候别用模板。
+- `SKILL.md`：description 加字体/配图/模板触发词；G 工作流新增 Step 1.5，Step 3/4/6 补字体与配图动作；速查 15 条 → 17 条；检查点新增 `assets/SOURCES.md`；文件导览补三篇参考与三个脚本。
+- `templates/design-system.md`：§4 改为字体配对各角色 token，§7 改为图风 + 图位 + 来源台账。
+
+**兼容性**
+- `scripts/audit.py` 未改动，旧版命令行与输出口径不变；新增的 fonts.py / art.py / gorden.py 互不依赖（art.py 需要 python-pptx，其余仅标准库）。
+- 模板底座不打包进 release 附件，首次使用需自行 `gorden.py fetch`（约 90 MB）。
+
 ## v1.0.0 — 2026-12-16
 
 首个公开版本。

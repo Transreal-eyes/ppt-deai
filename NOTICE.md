@@ -1,6 +1,7 @@
 # 来源、许可与致谢
 
 本 skill 是由五个开源项目融合改写而成的合成作品：规则思想、阈值、流程来自下列仓库，文本与脚本为本次重新撰写。
+v1.1 起另有一个**可选底层模板底座**（GordenPPTSkill，不随本仓库分发）。
 
 | 来源仓库 | 作者 | 许可证 | 借鉴了什么 |
 |---|---|---|---|
@@ -9,14 +10,18 @@
 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | Hugo He | MIT | PPTX 工程纪律、可编辑性/字体可移植/分组与渲染评审、沟通契约与三方向策略 |
 | [op7418/dsh-guizang-design](https://github.com/op7418/dsh-guizang-design) | 歸藏（op7418） | AGPL-3.0 | 电子杂志风 / 瑞士国际主义两套风格哲学与 9 套主题色预设；humanizer-zh 的中文病灶分类思路（**仅借鉴思想，未复制原文**） |
 | [larashero3-dotcom/lieflat-less-ai-tone](https://github.com/larashero3-dotcom/lieflat-less-ai-tone) | shiujan | CC BY-NC 4.0 | 基于 520 万字语料的两轮实测规则：翻案腔、提示语冒号、起手式、翻译腔、顿号罗列、相邻句同构、破折号指纹、语义层四条、X 级永不改清单、改写六原则 |
+| [GordenSun/GordenPPTSkill](https://github.com/GordenSun/GordenPPTSkill) | GordenSun | 脚本与元数据 MIT；模板素材为第三方作者版权，仅限个人学习研究、非商业 | **可选底层模板底座**（v1.1）：`scripts/gorden.py` 在本机按需从原仓库拉取 21 套中文模板，调用其 `build_pptx.py`；`references/template-packs.md` 写了选模板与去味的接法。**本仓库不包含、不再分发任何 Gorden 模板文件** |
 
 ## 许可说明
 
-- 本 skill 的原创文本与 `scripts/audit.py` 采用 MIT License（见 `LICENSE`）。
+- 本 skill 的原创文本与 `scripts/audit.py`、`scripts/fonts.py`、`scripts/art.py`、`scripts/gorden.py` 采用 MIT License（见 `LICENSE`）。
 - 从 `lieflat-less-ai-tone` 借鉴的规则与统计数字来自 CC BY-NC 4.0 作品：**仅限个人、研究、非商业用途**；商用前请自行联系原作者取得授权（<https://lieflat.work>）。
 - 从 `dsh-guizang-design` 借鉴的是设计思想与色板数据（色值本身不受版权保护），未复制其 AGPL 代码或文本；如需再分发本 skill，请保留本 NOTICE。
 - 统计数字（3.4×、3.8× 等）出自 lieflat 的两轮实测语料，是研究参照，不是对某篇文本的作者身份判定。
+- **GordenPPTSkill 的模板**：`templates/<slug>/template.pptx` 与 `preview.png` 的版权属于原模板作者（来源为公开模板分享渠道），仅限个人学习研究、禁止商用；GordenPPTSkill 的维护者不持有其商业授权。ppt-deai 只在用户本机运行 `scripts/gorden.py fetch` 时从原仓库下载，不在本仓库或任何 release 附件里打包它们。商用前请自行联系原作者授权。
+- `assets/font-pairings.json` 只记录字体名称与公开下载地址，不包含任何字体文件。各字体的授权以字体官方页面为准（OFL-1.1 / 系统自带 / 各自免费商用声明）。
 
 ## 修改记录
 
+- v1.1.0（2026-12-16）：新增字体配对库（12 套，`references/typography.md` + `scripts/fonts.py`）、配图系统（`references/visuals.md` + `scripts/art.py`）、GordenPPTSkill 底层模板桥接（`references/template-packs.md` + `scripts/gorden.py`）。
 - v1.0.0（2026-12-15）：首次融合五个仓库，加入零依赖审计脚本 `scripts/audit.py` 与设计系统模板。

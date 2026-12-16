@@ -7,6 +7,7 @@
 - [方式三：只用体检脚本（单文件）](#方式三只用体检脚本单文件)
 - [装到哪个目录：各 Agent 的 skills 路径](#装到哪个目录各-agent-的-skills-路径)
 - [验证安装](#验证安装)
+- [v1.1 可选件：字体、配图、底层模板底座](#v11-可选件字体配图底层模板底座)
 - [更新与卸载](#更新与卸载)
 - [常见问题](#常见问题)
 
@@ -138,6 +139,30 @@ python ~/.claude/skills/ppt-deai/scripts/audit.py 任意汇报.pptx
 
 ---
 
+## v1.1 可选件：字体、配图、底层模板底座
+
+装完 skill 本体后，下面三项都是**按需**的，不装也能用：
+
+```bash
+# 1. 字体体检（仅标准库，零安装）
+python ~/.claude/skills/ppt-deai/scripts/fonts.py list
+python ~/.claude/skills/ppt-deai/scripts/fonts.py check 你的汇报.pptx
+
+# 2. 配图落位（需要 python-pptx）
+pip install python-pptx
+python ~/.claude/skills/ppt-deai/scripts/art.py info 你的汇报.pptx
+
+# 3. 底层模板底座（可选，约 90 MB，从 GordenSun/GordenPPTSkill 原仓库拉到本机）
+python ~/.claude/skills/ppt-deai/scripts/gorden.py fetch
+python ~/.claude/skills/ppt-deai/scripts/gorden.py list
+```
+
+- 字体：不下载任何字体文件，只列配对 + 检查本机。想装 OFL / 免费商用字体，`fonts.py sources` 有下载地址，装法见 `references/typography.md` §4。
+- 配图：`art.py` 只做"把已有图片放进 pptx 的图位"；图片本身由 Agent 的搜图 / 生图工具产出，或你自己提供。
+- 模板底座：存到 `~/.ppt-deai/packs/GordenPPTSkill/`（可用 `--dir` 改），**不随 ppt-deai 的 zip / release 分发**。模板素材仅限个人学习研究、禁止商用；国内网络慢会自动轮询 `github` / `ghproxy` / `gh-proxy` 三个通道，也可 `--mirror ghproxy` 指定。
+
+---
+
 ## 更新与卸载
 
 ```bash
@@ -157,7 +182,12 @@ Remove-Item -Recurse -Force ~\.claude\skills\ppt-deai   # Windows PowerShell
 用 `python`。如果报 `9009` 或提示找不到命令，说明 Python 没进 PATH，重装时勾选 "Add Python to PATH"。
 
 **Q：需要装 `python-pptx` 吗？**
-不需要。`audit.py` 直接解 `pptx` 的 zip 结构读 `slideN.xml`，只用标准库。只有你要**写出** PPTX 时才需要 `python-pptx`（那是另一回事）。
+跑 `audit.py`、`fonts.py`、`gorden.py` 不需要——只用标准库。只有两件事需要 `pip install python-pptx`：① `art.py` 往 pptx 里放图；② 用 python-pptx 自己写构建脚本生成 `.pptx`。
+
+**Q：`gorden.py fetch` 失败怎么办？**
+它会自动轮询 `github` → `ghproxy` → `gh-proxy`；都失败时可手动 `git clone https://github.com/GordenSun/GordenPPTSkill.git`，再把文件夹路径用 `--dir` 指过去（`gorden.py list --dir D:\packs\GordenPPTSkill`）。
+
+**Q：Gorden 的模板能商用吗？**不能。模板文件是第三方模板作者版权，仅限个人学习研究；ppt-deai 不打包、不再分发它们，只在你本机拉取。要商用请先联系原作者授权。
 
 **Q：为什么字号统计比我看到的少？**
 从母版 / 版式继承来的字号不会写在每页的 `slideN.xml` 里，脚本只能统计页内显式声明的字号。报告里已注明这一点，遇到偏低时以肉眼核对为准。

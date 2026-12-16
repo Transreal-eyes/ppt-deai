@@ -16,7 +16,7 @@
 ## A · 电子杂志 × 电子墨水（magazine）
 
 - **锚点**：Monocle 杂志的版式 ＋ 一点代码感。
-- **字体**：衬线标题（Noto Serif SC ＋ Playfair Display）＋ 无衬线正文 ＋ 等宽元数据（数字、页码、日期）。
+- **字体**：衬线标题（Noto Serif SC ＋ Georgia / Playfair Display）＋ 无衬线正文（Noto Sans SC ＋ Segoe UI）＋ 等宽元数据（Consolas）；对应 `typography.md` 的 `editorial-song` / `stzhong-paper` / `yaoti-weekly`，具体到字体名以 `assets/font-pairings.json` 为准。
 - **节奏**：hero 页（大图 / 大留白 / 一个主张）与普通页（信息密集）交替出现，避免整份 deck 一个密度。
 - **图片**：第一公民。只裁底部，保顶部和左右完整；图高用 `height: Nvh` 而不是 `aspect-ratio` 硬撑。
 - **层级**：最大衬线＝主标题；中衬线＝副标；大非衬线＝导语；小非衬线＝正文；等宽＝元数据。层级靠字号和字体对比，不靠阴影和卡片。
@@ -38,7 +38,7 @@
 ## B · 瑞士国际主义（swiss）
 
 - **锚点**：Massimo Vignelli 的纽约地铁标识 ＋ Helvetica Forever ＋ Müller-Brockmann 的网格。
-- **字体**：全程无衬线——Inter / Helvetica / Noto Sans SC；任何衬线都是错的。
+- **字体**：全程无衬线——Noto Sans SC ＋ Bahnschrift（`swiss-din`），或 `keynote-hei` / `mono-tech`；Helvetica / Inter 只是备选，别当默认答案。任何衬线都是错的。
 - **一条硬规矩先记住**：**一份 deck 只用一个锚点色**，不允许两个高亮色拼贴。
 - **极致的字号对比**：主标题与正文比例 ≥8:1；KPI 必须是 "Data Hero"（占屏幕宽度的 18–22%）。
 - **直角、纯色**：不渐变、不阴影、不圆角（细 rule 横线除外）。
@@ -74,7 +74,7 @@
 - **锚点**：学术会议 talk / 论文答辩 / 组会。
 - **标题**：用结论句代替"实验结果"；"我们的方法在 3 个数据集上平均提升 4.2 个点"。
 - **图表纪律**：图上标坐标轴单位和样本量；引用标来源；一张图只讲一件事；动画用"分步出现"讲清推导，不用旋转、弹跳。
-- **字体**：无衬线正文（Noto Sans SC / 微软雅黑）＋ 衬线或同族粗体标题；字号下限同 §0。
+- **字体**：无衬线正文（Noto Sans SC / 微软雅黑 / 等线）＋ 衬线或同族粗体标题（Noto Serif SC / 华文中宋）；对应 `typography.md` 的 `academic-cambria` / `stzhong-paper`；字号下限同 §0。
 - **颜色**：低饱和底＋1 个强调色；分类色不超过 5 类，超过就归"其他"。
 - **坦诚**：局限与失败案例单独一页，这是学术味，不是 AI 味。
 

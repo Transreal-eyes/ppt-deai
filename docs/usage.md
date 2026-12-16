@@ -1,11 +1,12 @@
-# 使用教程
+﻿# 使用教程
 
 装好之后，这个 skill 有两条路：
 
 - **F · 修复**：你手上已经有 AI（或人）做的 PPT，要体检、出报告、改。
 - **G · 生成**：从主题 / 文档 / 数据从头做一份，做的时候就不沾 AI 味。
 
-只想改文字？直接说"只改文案"，跳到 [第三节](#三只改文案)。
+只想改文字？直接说"只改文案"，跳到 [第四节](#四只改文案)。
+只想加字体 / 配图 / 用底层模板？跳到 [第三节](#三字体配图与底层模板v11)。
 
 ---
 
@@ -124,7 +125,112 @@ python scripts/audit.py 打印服务方案.pptx
 
 ---
 
-## 三、只改文案
+## 三、字体、配图与底层模板（v1.1）
+
+### 1. 字体：别让整份 deck 只有一个声音
+
+对话里直接说：
+
+```text
+用 ppt-deai 给 @季度汇报.pptx 换一套字体配对，现在全篇微软雅黑太人机了。
+```
+
+Agent 会做：
+
+```bash
+python scripts/fonts.py list                 # 12 套配对：editorial-song / swiss-din / yaoti-weekly …
+python scripts/fonts.py plan editorial-song  # 打印 display / body / mono 三行 token，贴进 design-system.md
+python scripts/fonts.py check 季度汇报-字体版.pptx
+```
+
+`fonts.py check` 输出长这样：
+
+```
+字体家族：3 个（≤3 最佳，>3 会触发 audit L02）
+  ✓ Noto Serif SC          出现 42 次
+  ✓ Georgia                出现 18 次
+  ✓ Consolas               出现 12 次
+所有字体本机都已安装。
+```
+
+有 `✗` 的字体 = 本机没装，PowerPoint 会拿回退字体硬顶、版面会跑。要么换成同气质本机字体，要么在交付说明里附安装指引（`references/typography.md` §4）。
+
+十二条速记：`editorial-song` 杂志宋 ｜ `stzhong-paper` 老报刊中宋 ｜ `yaoti-weekly` 姚体副刊 ｜ `kaiti-notes` 手记楷 ｜ `swiss-din` 瑞士 DIN ｜ `keynote-hei` 发布会黑 ｜ `consulting-bold` 咨询报告 ｜ `academic-cambria` 学术衬线 ｜ `retro-cooper` 复古招贴 ｜ `mono-tech` 等宽终端 ｜ `dengxian-min` 等线极简 ｜ `humanist-gill` 人文无衬线。
+
+### 2. 配图：一页图都没有 = 系统输出
+
+对话里这样说：
+
+```text
+给 @产品汇报.pptx 加配图：封面要主视觉，第 4、7 页各加一张图，风格统一成"编辑纪实摄影"。
+```
+
+Agent 的动作（详见 `references/visuals.md`）：
+
+1. **先填配额**：≥8 页 deck → 主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%、不连排 3 页纯文字。
+2. **选图位**（16:9，单位英寸，直接给 `art.py --box`）：
+
+   | 图位 | box | 用于 |
+   |---|---|---|
+   | F 全出血 | `0,0,13.333,7.5` | 封面、转折页（加 `--scrim 000000:55` 压字） |
+   | R 右半出血 | `6.9,0,6.43,7.5` | 左文右图 |
+   | S 半版对开 | `0,0,6.2,7.5` | 左图右文 |
+   | B 通栏横幅 | `0,1.75,13.333,3.35` | 插一页全景 |
+   | T 方图侧栏 | `9.45,1.9,3.2,3.2` | 正文右配 1:1 方图 |
+   | W 淡水印 | `0,0,13.333,7.5` + `--scrim F7F5F0:88` | 底纹 |
+
+3. **选来源**：真实产品 / 界面 / 人物 → 实拍或截图（`image_search` 或自截）；抽象概念 / 氛围 → AI 生图（六段式 prompt，全 deck 同一图风、同一组色值）；数据 → 原生图表；流程 → 原生图示；没有 → 诚实占位 `[待补图：xxx]`。
+4. **落位**（cover 自动裁切，不拉伸）：
+
+```bash
+python scripts/art.py add deck.pptx --slide 1 --image assets/p01-cover.png \
+    --box 0,0,13.333,7.5 --fit cover --scrim 000000:55 --alt "封面主视觉：……"
+python scripts/art.py add deck.pptx --slide 4 --image assets/p04.png \
+    --box 6.9,0,6.43,7.5 --fit cover
+python scripts/art.py info deck.pptx     # 看每页图片落位
+```
+
+5. **登记台账** `assets/SOURCES.md`：页 / 文件 / 类型（实拍 / 截图 / AI 生成）/ 来源 / 许可 / 处理。AI 生成的图不能冒充真实照片，台账里标 `AI 生成`。
+
+### 3. 底层模板：GordenPPTSkill 的 21 套中文模板
+
+适合"明天要交、题材是汇报 / 开题 / 教学 / 竞聘 / 运营"的场合，把成品模板当骨架：
+
+```bash
+# 一次性：从 GordenSun/GordenPPTSkill 原仓库拉到你本机（约 90 MB，不随 ppt-deai 分发）
+python scripts/gorden.py fetch
+
+python scripts/gorden.py list                    # 21 套：slug / 页数 / 主色 / 风格
+python scripts/gorden.py show mckinsey-style     # 读 intro.md + 每页角色/版式 + 文件路径
+```
+
+然后写一个 `edits.json`（选页 + 槽位换字）：
+
+```json
+{
+  "template_slug": "mckinsey-style",
+  "selected_slides": [1, 2, 4, 6, 9, 14, 37],
+  "edits": [
+    {"slide": 1, "slot_id": "cover_title_cn", "new_text": "校园打印服务：从 12 分钟排队到 90 秒取件"},
+    {"slide": 4, "slot_id": "b1_title", "new_text": "三个学院已经出现排队拥堵"}
+  ]
+}
+```
+
+```bash
+python scripts/gorden.py build mckinsey-style edits.json 骨架.pptx
+python scripts/audit.py 骨架.pptx                    # 换完字照样要体检
+python scripts/fonts.py check 骨架.pptx              # 模板多半全篇微软雅黑，至少把 display 换掉
+```
+
+- `slot_id` 来自 `detail.json`，找不到就用 `address`（shape_id / paragraph / run）；所有占位字（Question、Vivamus…）都要换掉，不留 lorem。
+- `max_chars` 是软容量：超了改写，别加省略号截断，也别改字号。
+- 模板只给骨架：**文案、字体、配图、体检、打磨环照样全走一遍**，否则只是"换了套默认模板"。
+- 许可：模板素材是第三方作者版权，仅限个人学习研究、**禁止商用**；ppt-deai 不打包、不再分发。详见 `references/template-packs.md` §1 与 `NOTICE.md`。
+
+---
+
+## 四、只改文案
 
 不用整份体检，直接说范围：
 
@@ -149,7 +255,7 @@ python scripts/audit.py 打印服务方案.pptx
 
 ---
 
-## 四、audit.py 参数速查
+## 五、audit.py 参数速查
 
 | 参数 | 作用 |
 |---|---|
@@ -178,7 +284,7 @@ JSON 的主要字段：
 
 ---
 
-## 五、几个实际场景
+## 六、几个实际场景
 
 **场景 1：老板说"这 PPT 一看就是 AI 做的"**
 → "用 ppt-deai 体检 @文件.pptx，出报告，重点看版式和标题。"
@@ -198,7 +304,7 @@ JSON 的主要字段：
 
 ---
 
-## 六、边界与坑
+## 七、边界与坑
 
 - **它不是 AI 检测器**。报告里的"AI 味"是写作/设计痕迹，不是作者身份判定，也不能用来指控谁用了 AI。
 - **脚本判不了的**：留白比例、是否对齐网格、对比度、图片是否拉伸、是否整页截图、标题是不是结论句、比喻贴切度。这些要靠 Agent 逐页看图或人来判。
@@ -209,7 +315,7 @@ JSON 的主要字段：
 
 ---
 
-## 七、想改规则怎么办
+## 八、想改规则怎么办
 
 规则都在 `references/`，是纯 Markdown，直接改：
 
