@@ -56,7 +56,7 @@
 - 栅格：12 列，列距 1.0 in，栏宽 0.875 in，栏间距 0.125 in
 - 间距只用：8 / 16 / 24 / 32 / 48 / 64 / 96 pt（0.11 / 0.22 / 0.33 / 0.44 / 0.67 / 0.89 / 1.33 in）
 - 页眉：页标题 40pt 于 (0.667, 0.50)；其下 1.42 in 处一条 12 in 全宽 hairline（0.012 in 高）
-- 页脚：左 `github.com/Transreal-eyes/ppt-deai` 或 `v1.1.0 / MIT` 12pt muted（P1 页脚追加封面图出处「封面图 Pexels / Brett Sayles」）；右页码 `02` 12pt muted；y = 6.9（P9 的 footer 让位给图注，留白不排）
+- 页脚：左 `github.com/Transreal-eyes/ppt-deai` 或 `v1.1.0 / MIT` 12pt muted（P1 页脚追加封面图出处「封面图 Pexels / Brett Sayles」）；右页码 `02` 12pt muted；y = 6.9（第 6 轮起 P9 恢复页脚 `09`，与其他页一致）
 
 ## 6. 节奏与版式母题
 
@@ -90,7 +90,7 @@
 
 - 图风：**混合媒介，同一套色温**——2 张 Pexels 实拍（低饱和暖调：纸卷、手与印相）+ 2 张 risograph 编辑插画（暖纸 `#F7F5F0` + 黑墨 + 朱红专色，颗粒与轻微错版）；按 `visuals.md` §3 来源决策表分工：真实物件 / 人手用实拍，抽象概念（四层、五源）用 AI 图；都只做气质与隐喻，不承载数据
 - 配额自检（`references/visuals.md`）：≥8 页 deck 主视觉 ≥1 ✓；视觉锚点页 = P1 图 / P3 图 / P4 大字 / P5 图表 / P9 图 / P10 图 → 60% ✓；纯文字页 50%（audit 口径，≤70%）✓；连续纯文字 ≤2 页 ✓（P6–P8 中 P6 为终端面板图示，P7–P8 两页）
-- 图位：P1 `8.45,0,4.883,7.5`（R 窄版）；P3/P9/P10 `9.45,1.95,3.22,3.22`（T 位）；全部 `fit=cover` 用 crop 裁切、不拉伸；每图配 `alt` 文本，P3/P9 caption 写「AI 生成图：…」，P10 caption 写「实拍图：… Pexels / Lisa Fotios」，P1 页脚写「封面图 Pexels / Brett Sayles」
+- 图位：P1 `8.45,0,4.883,7.5`（R 窄版）；P3/P9/P10 `9.45,1.95,3.22,3.22`（T 位）；全部 `fit=cover` 用 crop 裁切、不拉伸；每图配 `alt` 文本，P3 / P9 图下不放配文，P10 caption 写「实拍图：… Pexels / Lisa Fotios」，P1 页脚写「封面图 Pexels / Brett Sayles」
 - 实拍统一处理：`treat_photos.py`（原图在 `assets/raw/`）——绿色色相单独去饱和、整体降饱和 0.55、暖调白平衡、色阶黑 20 白 244；不双色调海报化，仍是实拍照片
 - 嵌入图用 `.jpg`（长边 1000px、q90）：`p01-paper-rolls.jpg`、`p10-hand-prints.jpg` 由 `treat_photos.py` 生成；`p03 / p09` 原图 `.png` 留在 `assets/` 备查；退役的旧 P1/P10 AI 原图在 `assets/retired/`；deck 约 1.0 MB
 - 没有使用截图：所有文本都是真文本框，可编辑

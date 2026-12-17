@@ -22,7 +22,7 @@
 ## 统一与纪律
 
 - 四张图统一在同一套「暖纸 `#F7F5F0` + 黑墨 + 朱红 `#C4342A`」色温里：两张实拍走低饱和暖调，两张 AI 图走 risograph 丝网印刷语汇；实拍承担真实物件 / 人手的气质，AI 图承担抽象概念（四层、五源）的隐喻，按 `references/visuals.md` §3 来源决策表分工。
-- 来源明示：P3 / P9 caption 写「AI 生成图：…」，P10 caption 写「实拍图：… Pexels / Lisa Fotios」，P1 页脚写「封面图 Pexels / Brett Sayles」；不拿 AI 图冒充真实照片，也不把实拍照片标成 AI。
+- 来源明示：P3 / P9 页面上不放配文（AI 生成信息只写进本台账与 `alt` 文本），P10 caption 写「实拍图：… Pexels / Lisa Fotios」，P1 页脚写「封面图 Pexels / Brett Sayles」；不拿 AI 图冒充真实照片，也不把实拍照片标成 AI。
 - 退役素材：`retired/p01-riso-hand-cover.png`、`retired/p10-riso-two-hands.png` 是第 3–4 轮 P1 / P10 用过的 AI 原图，已不嵌入 deck，留档备查。
 - 落位用 `.jpg`：P3 / P9 由原图长边等比缩到 1000px，P1 / P10 由 `treat_photos.py` 从 `raw/` 生成，JPEG q90（sRGB、4:4:4）；原图（`*.png` / `raw/*.jpg`）留在 `assets/` 备查。
 - 图在 PPTX 内为嵌入 + crop 裁切（不拉伸）；重建只跑 `pwsh -NoProfile -File make_deck.ps1`（调色 → build → 4 图落位 → 体检）；只换 `assets/` 下的文件与 `treat_photos.py` 参数即可。

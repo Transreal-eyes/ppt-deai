@@ -230,7 +230,7 @@ python scripts/fonts.py check 骨架.pptx              # 模板多半全篇微�
 
 ### 4. 示例 deck：`docs/demo/`
 
-想先看成品长什么样：[docs/demo/ppt-deai-intro.pptx](demo/ppt-deai-intro.pptx)——10 页项目介绍，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生条形图，`audit.py` 100/100。配套 [design-system.md](demo/design-system.md)、[SOURCES.md](demo/SOURCES.md)、[polish-log.md](demo/polish-log.md) 展示了从设计系统到 5 轮打磨环的全过程，说明见 [demo/README.md](demo/README.md)。
+想先看成品长什么样：[docs/demo/ppt-deai-intro.pptx](demo/ppt-deai-intro.pptx)——10 页项目介绍，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生条形图，`audit.py` 100/100。配套 [design-system.md](demo/design-system.md)、[SOURCES.md](demo/SOURCES.md)、[polish-log.md](demo/polish-log.md) 展示了从设计系统到 6 轮打磨环的全过程，说明见 [demo/README.md](demo/README.md)。
 
 ---
 

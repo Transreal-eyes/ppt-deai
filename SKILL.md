@@ -2,7 +2,7 @@
 name: ppt-deai
 description: 给 AI 生成的 PPT 去 AI 味。两种用法——①生成时就避开 AI 味：从素材做出不像 AI 做的原生可编辑 PPTX 或 HTML deck，带字体配对（12 套）与配图能力（图位/生图 prompt/实拍图库/来源台账），可选 GordenPPTSkill 二十套中文模板当底层版式库；②对已有的 .pptx / .html / 大纲文本做体检、改前报告与最小改写。覆盖文案、版式、叙事、交付四层，附零依赖审计脚本 scripts/audit.py。触发词：去PPT味、PPT去AI味、AI做的PPT太假、PPT太人机、配图、字体、PPT改文案、PPT版式优化、deck、幻灯片、汇报材料。
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   origin: 融合自 power-design / huashu-design / ppt-master / dsh-guizang-design / lieflat-less-ai-tone；v1.1 接入 GordenPPTSkill 作为可选底层模板底座；v1.2 补实拍/图库配图规范与示例 deck，详见 NOTICE.md
 ---
 

@@ -26,7 +26,7 @@
 ## v1.2 新增：实拍图库配图 + 一份示例 deck
 
 - **实拍 / 图库照片怎么用**：真实物件、手、现场优先 Pexels / Unsplash / Wikimedia 实拍，别拿 AI 图冒充；`references/visuals.md` 补了取材、统一调色（去环境色、降饱和 0.55、暖白平衡、色阶压缩）、署名（图注写「实拍图：… Pexels / 作者」）与分表台账的完整流程。
-- **示例 deck**：[docs/demo/ppt-deai-intro.pptx](docs/demo/ppt-deai-intro.pptx)——用本 skill 的 G 工作流做的 10 页项目介绍：2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生图表，`audit.py` 100/100；配套 [设计系统](docs/demo/design-system.md)、[素材台账](docs/demo/SOURCES.md)、[5 轮打磨日志](docs/demo/polish-log.md)。
+- **示例 deck**：[docs/demo/ppt-deai-intro.pptx](docs/demo/ppt-deai-intro.pptx)——用本 skill 的 G 工作流做的 10 页项目介绍：2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生图表，`audit.py` 100/100；配套 [设计系统](docs/demo/design-system.md)、[素材台账](docs/demo/SOURCES.md)、[6 轮打磨日志](docs/demo/polish-log.md)。
 
 ![示例 deck 封面](docs/demo/preview-cover.png)
 
@@ -63,7 +63,7 @@ python scripts/gorden.py list       # 21 套模板速查
 | 方式 | 命令 | 适合 |
 |---|---|---|
 | git clone | `git clone https://github.com/Transreal-eyes/ppt-deai.git` | 想 `git pull` 持续更新 |
-| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.2.0.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.2.0/ppt-deai-v1.2.0.zip) 解压 | 没装 git |
+| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.2.1.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.2.1/ppt-deai-v1.2.1.zip) 解压 | 没装 git |
 | 只要脚本 | `curl -L -o audit.py https://raw.githubusercontent.com/Transreal-eyes/ppt-deai/main/scripts/audit.py` | 只想扫文件 |
 
 国内网络可用镜像前缀：把 `https://github.com/...` 换成 `https://ghproxy.net/https://github.com/...`。

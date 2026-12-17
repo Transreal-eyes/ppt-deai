@@ -1,5 +1,10 @@
 # 更新记录
 
+## v1.2.1 — 2026-12-17
+
+- 示例 deck `docs/demo/ppt-deai-intro.pptx`：去掉 P3 / P9 两张 AI 图下的「AI 生成图：…」配文（图下留白），P9 恢复页脚 `09`；`audit.py` 仍为 100/100（字数 1740，单页最多 7 段）。
+- 同步 `docs/demo/SOURCES.md`、`design-system.md`、`polish-log.md`（新增第 6 轮）与 `docs/demo/README.md`；脚本未改。
+
 ## v1.2.0 — 2026-12-17
 
 把「实拍 / 图库配图」从一句原则补成可执行的流程，并收进一份用本 skill 做出来的示例 deck。

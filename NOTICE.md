@@ -24,6 +24,7 @@ v1.1 起另有一个**可选底层模板底座**（GordenPPTSkill，不随本仓
 
 ## 修改记录
 
+- v1.2.1（2026-12-17）：示例 deck 去掉 P3 / P9 两张 AI 图下的配文并同步过程文档；脚本未改。
 - v1.2.0（2026-12-17）：`references/visuals.md` 补实拍 / 图库配图流程（取材、统一调色、署名、分表台账）；新增示例 deck `docs/demo/`（10 页，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生图表，audit 100/100）；更新 `SKILL.md` / `README.md` 与 `/docs/usage.md`。脚本未改。
 - v1.1.0（2026-12-16）：新增字体配对库（12 套，`references/typography.md` + `scripts/fonts.py`）、配图系统（`references/visuals.md` + `scripts/art.py`）、GordenPPTSkill 底层模板桥接（`references/template-packs.md` + `scripts/gorden.py`）。
 - v1.0.0（2026-12-15）：首次融合五个仓库，加入零依赖审计脚本 `scripts/audit.py` 与设计系统模板。
