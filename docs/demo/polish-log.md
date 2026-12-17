@@ -97,3 +97,18 @@
 4. `assets/SOURCES.md`、`design-system.md` §7 同步这句话；`make_deck.ps1` 流程不变。
 
 **本轮体检**：`audit-after.json` —— **100 / 100，🔴0 🟡0 ⚪0**；图片 4 / 图表 1；纯文字页 50%；字数 1740（-55），单页最多 7 段，单页字号 ≤4 档、全 deck 5 档；文件约 1.01 MB。
+
+## 第 7 轮（v1.2 → v1.3）：背景不再每页纯白平底
+
+**反馈**：为什么现在 PPT 后面的背景每次都是一单一的白色？先看 skill 能不能解决，不行就把 skill 也改掉。
+
+**诊断**：skill 1.2.1 只有「W 位淡水印底图」一句原则与纸纹来源表；没有背景生成脚本，`art.py --slide` 只接受单页整数，`audit.py` 会把背景图算进内容图片——开箱解决不了「每页都是纯白平底」。决定连 skill 一起改（v1.3.0）：新增 `scripts/bg.py`（paper / halftone / grid / wash 四种低对比底纹，纯标准库），`art.py --slide` 支持 `all` / 列表，`audit.py` 识别 `bg` 前缀背景图记入独立 `bgs` 字段，`visuals.md` 新增 §2b 背景底纹与各文档同步。
+
+**改了什么**
+
+1. **全 deck 铺底纹**：`bg.py make paper --paper F7F5F0 --ink 1A1A1A --accent C4342A --strength 1.0` 生成 1920×1080 `assets/bg-paper.png`，`art.py add --slide all --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper"` 铺到全部 10 页最底层；原本的纯纸色 fill 保留作兜底，肉眼是带云斑与细颗粒的暖纸面。
+2. **hero 页换气口**：P1 封面、P10 收束叠 `bg-halftone.png`（同参数 + `--corner bl`），左下角渐隐印刷网点——呼应印刷 / 纸题材，避开文字密集的右侧；先放 hero 网点、再铺全 deck 纸纹，确保网点浮在纸纹之上。
+3. **体检口径不动**：背景图 `name` 以 `bg` 开头，`audit.py` 计入 `bgs` 不计 `pics`——图片仍 4 / 图表 1，纯文字页 50%，字体 3，srgb 5，字数 1740，风险分 100/100。
+4. **重建链更新**：`make_deck.ps1` 在 build 前生成两张底纹，在四张内容图之后依次落位 `bg-halftone`（P1、P10）与 `bg-paper`（all）；`assets/SOURCES.md` 新增「程序化背景底纹」表，`design-system.md` §3 / §7 补背景 token。
+
+**本轮体检**：`audit-after.json` —— **100 / 100，🔴0 🟡0 ⚪0**；图片 4 / 图表 1；纯文字页 50%；字数 1740，单页最多 7 段，单页字号 ≤4 档、全 deck 5 档；文件约 2.7 MB（多两张底纹图各 ~0.8 MB，PNG 无损，10 页共享同一图片部件）。

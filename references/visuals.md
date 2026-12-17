@@ -4,7 +4,7 @@
 **证据**（真实产品、界面、数据、现场）、**气质**（封面、章节扉页、转折页的情绪基调）、**导航**（示意图、流程图、对比图）。
 一张图三样都不承担，就是装饰，删。
 
-本 skill 的配图能力分四块：**配额、图位、来源、处理**。配套工具：`scripts/art.py`（把图放进 pptx 的图位，自动裁切不拉伸）。
+本 skill 的配图能力分五块：**配额、图位（含背景底纹）、来源、处理、台账**。配套工具：`scripts/art.py`（把图放进 pptx 的图位，自动裁切不拉伸）、`scripts/bg.py`（生成低对比背景底纹）。
 
 ## 1. 配图配额（硬线）
 
@@ -31,13 +31,47 @@
 | **S** | 半版对开 | `0,0,6.2,7.5` | 同上，图在左 | 图与文字的分界就是版面的分栏线 |
 | **B** | 通栏横幅 | `0,1.75,13.333,3.35` | 中间插一页"全景" | 约 16:4，裁上下；标题在上、注释在下 |
 | **T** | 方图侧栏 | `9.45,1.9,3.2,3.2` | 正文右配一张 1:1 方图 | 图注放图下 0.1 in，12pt muted |
-| **W** | 淡水印底图 | `0,0,13.333,7.5` + `--scrim F7F5F0:88` | 内容密但想要质感 | 只用于纸色系风格，图不抢字 |
+| **W** | 淡水印底图 | `0,0,13.333,7.5` + `--scrim F7F5F0:88` | 内容密但想要质感 | 只用于纸色系风格，图不抢字；只要底纹不要照片时用 `bg.py`（§2b）更轻 |
 
 纪律：
 - 一页只有一个主图；其余视觉元素（图注、编号、蒙版）都服务它。
 - 图片边缘与版心对齐（左缘 0.667 in 或干脆出血），不"悬浮"在页面中间。
 - 图不压正文，正文不压图；叠字必须有蒙版或实底色块，对比度实测 ≥4.5:1。
 - 同一份 deck 图位的"呼吸"要变：全出血、半版、方图至少出现两种，不连排三页同一种图位。
+
+## 2b. 背景底纹：每一页都不该是纯白平底
+
+`s.background.fill.solid()` 填一个底色就交差，渲染出来是一张素白纸——每页一模一样，也是「系统输出」的长相。**每页都要有底纹**：不改变版式，只把平底做成有纤维、有颗粒、有印刷痕迹的纸面。
+
+工具：`scripts/bg.py`（纯标准库，零依赖；1920×1080 一张约 2–5 秒，PNG 约 0.8–1 MB）。`--paper / --ink / --accent` 直接抄 design-system 的 token。
+
+| 样式 | 长什么样 | 适合 |
+|---|---|---|
+| `paper` | 暖纸云斑 ＋ 细颗粒 ＋ 极淡纤维，均值几乎不变 | **正文页默认**，全 deck 打底 |
+| `halftone` | 纸纹 ＋ 一角渐隐的印刷网点（`--corner tl/tr/bl/br`，默认 `br`） | 封面 / 收束 / 转折等 hero 页 |
+| `grid` | 纸纹 ＋ 极淡 12 列竖线 | 瑞士风 / 数据页，点出网格但不抢字 |
+| `wash` | 纸纹 ＋ 一角极淡 accent 晕染（alpha ≤8%） | 想带一点主题色温度的内容页 |
+
+```bash
+python scripts/bg.py list
+python scripts/bg.py make paper    --paper F7F5F0 --ink 1A1A1A --accent C4342A --strength 1.0 --out assets/bg-paper.png
+python scripts/bg.py make halftone --paper F7F5F0 --ink 1A1A1A --accent C4342A --corner bl --out assets/bg-halftone.png
+
+# 先放 hero 专用底，再给全 deck 铺纸纹（`--back` 每次插到最底层，后放的更靠底，hero 纹理浮在纸纹之上）
+python scripts/art.py add deck.pptx --slide 1,10 --image assets/bg-halftone.png \
+    --box 0,0,13.333,7.5 --fit cover --back --name "bg-halftone" --no-backup
+python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png \
+    --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper" --no-backup
+```
+
+纪律：
+- **对比极低**：纹理起伏控制在 ±3–5% 明度（`--strength` 0.8–1.1，超过 1.3 会花）；同色系，不新开颜色。
+- **不压字**：正文对比度仍须 ≥4.5:1；网点 / 晕染只在一角渐隐，别铺满整页。`--corner` 避开文字最密的一角。
+- 不拿照片、渐变 mesh、高饱和 AI 纹理当全页背景——那是另一种 AI 味；程序化低对比底纹才像纸。
+- **落位命名**：统一 `art.py add --back`；背景图 `name` 必须以 `bg` 开头（或含「底纹 / 背景」），`audit.py` 据此把它排除出 `pics` 计数——纯文字页占比（L06）、图片数（L07）仍按内容图算。
+- **写进设计系统与台账**：`design-system.md` §7 记「背景底纹」样式 / 强度 / 铺在哪些页；`assets/SOURCES.md` 登记 `程序化生成 · scripts/bg.py · 自有 · 参数`。
+- HTML deck：同一张纹理导出成 `background-image`，或用 CSS `repeating-linear-gradient` / SVG `feTurbulence` 复刻；同样守低对比。
+- F 修复模式：遇到纯平底、用户没反对时，最小改动就是把平底换成 `paper` 底纹（只加一张底层图，不动版式与文字）。
 
 ## 3. 来源决策表：这张图从哪来
 
@@ -50,7 +84,7 @@
 | 数据、构成、对比、趋势 | **原生图表**（chart） | python-pptx chart 或 HTML/SVG 图表 | 不用装饰图冒充图表；数据必须来自素材 |
 | 流程、架构、关系、时间线 | **原生形状图示** | 矩形 + 线 + 文字，吸附 8pt 网格 | 每个形状承载关系，不做过场装饰 |
 | 图标 | 线性图标库（一套、单色、统一线宽） | 内联 SVG 或小 PNG | 一页 ≤3 个；不用 emoji 当图标 |
-| 纸纹、噪点、光 | 生成或程序化纹理 | 低对比、同色系 | 只做底纹，透明度高，不抢字 |
+| 纸纹、噪点、光 | 程序化纹理 `scripts/bg.py`（§2b） | 低对比、同色系；`paper / halftone / grid / wash` | 只做底纹，对比 ±3–5%，不抢字 |
 | 没有可靠的 | **诚实占位** | `[待补图：产品实拍，1:1，≥1200px]` | 不拿 emoji、手画小人、灰色占位块糊弄 |
 
 其余找图规矩：
@@ -125,6 +159,10 @@ python scripts/art.py add deck.pptx --slide 4 --image assets/p4.png \
 python scripts/art.py add deck.pptx --slide 7 --image assets/p7.png \
     --box 9.45,1.9,3.2,3.2 --fit cover --back
 
+# 全 deck 铺背景底纹（--slide all；背景图 name 以 bg 开头）
+python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png \
+    --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper" --no-backup
+
 python scripts/art.py info deck.pptx     # 看每页图片的落位与尺寸
 ```
 
@@ -156,4 +194,5 @@ python scripts/art.py info deck.pptx     # 看每页图片的落位与尺寸
 - [ ] 同 deck 图风统一（真实照片同色调，AI 图同风格描述与色板）。
 - [ ] 实拍 / 图库图有作者、链接、许可与处理参数记进台账；图注写「实拍图：…」，不与「AI 生成」混标。
 - [ ] `assets/SOURCES.md` 每张图都有来源行；AI 生成已标注。
-- [ ] 跑过 `python scripts/audit.py deck.pptx`：L06 / L07 不再命中。
+- [ ] 没有一页是纯白 / 纯纸色平底：全 deck 铺了 `bg.py` 底纹，hero 页有变化（halftone / wash / grid）；底纹 ±3–5% 明度、同色系、正文对比度仍 ≥4.5:1；背景图 `name` 以 `bg` 开头。
+- [ ] 跑过 `python scripts/audit.py deck.pptx`：L06 / L07 不再命中（背景图不计入图片数）。

@@ -180,7 +180,7 @@ def extract_pptx(path: str) -> dict:
             except ET.ParseError:
                 continue
             paragraphs, sizes = [], []
-            pics = charts = frames = shapes = 0
+            pics = charts = frames = shapes = bgs = 0
             for el in root.iter():
                 ln = _local(el.tag)
                 if ln == "p":
@@ -203,7 +203,17 @@ def extract_pptx(path: str) -> dict:
                     if v:
                         colors.add("#" + v.upper())
                 elif ln == "pic":
-                    pics += 1
+                    # 背景底纹（name 以 bg 开头 / 含「底纹 / 背景」）不算内容图片
+                    nm = ""
+                    for sub in el.iter():
+                        if _local(sub.tag) == "cNvPr":
+                            nm = (sub.get("name") or "").strip()
+                            break
+                    low = nm.lower()
+                    if low.startswith("bg") or "底纹" in nm or "背景" in nm:
+                        bgs += 1
+                    else:
+                        pics += 1
                 elif ln == "chart":
                     charts += 1
                 elif ln == "graphicFrame":
@@ -213,7 +223,7 @@ def extract_pptx(path: str) -> dict:
             sizes_all.update(sizes)
             pages.append({
                 "index": idx, "paragraphs": paragraphs, "sizes": sizes,
-                "pics": pics, "charts": charts, "frames": frames, "shapes": shapes,
+                "pics": pics, "charts": charts, "frames": frames, "shapes": shapes, "bgs": bgs,
             })
         try:
             if "ppt/presentation.xml" in z.namelist():
@@ -252,7 +262,7 @@ def extract_html(path: str) -> dict:
             "index": i, "paragraphs": paras, "sizes": [],
             "pics": len(re.findall(r"<img\b", part, flags=re.I)),
             "charts": len(re.findall(r"<(?:canvas|svg)\b", part, flags=re.I)),
-            "frames": 0, "shapes": 0,
+            "frames": 0, "shapes": 0, "bgs": 0,
         })
     css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", raw, flags=re.S | re.I))
     css += "\n" + " ".join(re.findall(r'style="([^"]+)"', raw, flags=re.I))
@@ -279,7 +289,7 @@ def extract_text(path: str) -> dict:
     for i, c in enumerate(chunks, 1):
         paras = [ln.strip(" -*\t") for ln in c.splitlines() if ln.strip(" -*\t")]
         pages.append({"index": i, "paragraphs": paras, "sizes": [], "pics": 0,
-                      "charts": 0, "frames": 0, "shapes": 0})
+                      "charts": 0, "frames": 0, "shapes": 0, "bgs": 0})
     return {"kind": "text", "pages": pages, "fonts": [], "colors": [], "sizes": [],
             "slide_emu": None, "extra": {}}
 

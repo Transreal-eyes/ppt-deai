@@ -1,5 +1,29 @@
 # 更新记录
 
+## v1.3.0 — 2026-12-17
+
+补上背景质感：不再让 PPT 每页都是纯白 / 纯纸色平底。
+
+**新增 · 背景底纹系统**
+- `scripts/bg.py`（纯标准库，零依赖）：`list` / `make <paper|halftone|grid|wash>`，1920×1080 PNG 约 2–5 秒。`paper` 暖纸云斑＋细颗粒＋纤维（正文页默认）；`halftone` 纸纹＋一角渐隐网点（`--corner tl/tr/bl/br`，hero 页）；`grid` 纸纹＋极淡 12 列竖线；`wash` 纸纹＋一角极淡 accent 晕染（alpha ≤8%）。`--paper / --ink / --accent / --strength / --seed` 可调。
+- `references/visuals.md` 新增 §2b「背景底纹：每一页都不该是纯白平底」：四种样式怎么选、命令、落位顺序、强度纪律（±3–5% 明度、同色系、正文对比 ≥4.5:1、角部渐隐）、`bg` 命名约定、台账与 HTML 复刻；§2 W 位、§3 来源表、§5 落位、§7 自检同步。
+- `references/style-systems.md`：A 杂志风加「底色不做平涂」；B 瑞士风澄清「纯净底色 ≠ 纯白平底」；主题色纪律加第 5 条（底纹从主题 paper 派生）。
+- `references/design-principles.md`：§3 颜色加「背景不做纯白平底」硬规则行；§7 自检加入背景检查。
+- `references/anti-slop.md`：在「激进渐变背景」行注明低对比纸纹 / 极淡网点不是该类 slop，应当铺。
+- `templates/design-system.md` §7 新增「背景底纹」字段（正文页 / hero 页 / 落位 / 纪律）。
+- `SKILL.md`：G 工作流 Step 3 设计系统加背景底纹、Step 4 加「背景」动作段；速查 17 → 18 条（新增第 15 条）；文件导览加 `scripts/bg.py`；description 加背景触发词；版本 → 1.3.0。
+
+**增强 · 脚本**
+- `scripts/art.py`：`--slide` 支持 `1` / `1,3,5` / `1-5` / `all`（`_parse_slides`），一次调用可给多页 / 全套铺背景；其余参数与输出口径不变。
+- `scripts/audit.py`：`extract_pptx` 按 `cNvPr` name 识别背景图（`bg` 开头或含「底纹 / 背景」），计入独立 `bgs` 字段、不计入 `pics`——纯文字页占比（L06）、图片数（L07）仍按内容图计算。
+
+**示例 deck（`docs/demo/`）**
+- 全 deck 铺 `bg.py` 的 `paper` 暖纸纹（`#F7F5F0` / ink `#1A1A1A` / accent `#C4342A`，strength 1.0），P1 / P10 叠左下角渐隐 `halftone` 网点；背景图铺在四张内容图与所有文字之下。`audit.py` 仍 100/100（字数 1740，图片 4 / 图表 1，纯文字页 50%，文件约 2.6 MB）。
+- `docs/demo/` 同步更新 `design-system.md`（背景底纹）、`SOURCES.md`（程序化底纹登记）、`polish-log.md`（第 7 轮）、`preview-cover.png` 与 `README.md`。
+
+**兼容性**
+- 旧 deck 无需迁移；不铺底纹时 `audit.py` 结果与 v1.2.1 完全一致（`bgs` 缺省为 0）。`bg.py` 只依赖标准库。
+
 ## v1.2.1 — 2026-12-17
 
 - 示例 deck `docs/demo/ppt-deai-intro.pptx`：去掉 P3 / P9 两张 AI 图下的「AI 生成图：…」配文（图下留白），P9 恢复页脚 `09`；`audit.py` 仍为 100/100（字数 1740，单页最多 7 段）。

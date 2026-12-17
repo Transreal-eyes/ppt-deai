@@ -29,7 +29,12 @@
 
 - 配色比例：60 纸色 / 30 墨色 / 10 朱红
 - 禁止色：紫蓝渐变、Claude 橙、#111 假黑、任何第二 accent
-- 对比度实测：ink 19.27、muted 5.17、accent 4.98、纸色 on 黑 19.27、白 on accent 5.42
+- 对比度实测：ink 19.27、muted 5.17、accent 4.98、纸色 on 黑 19.27、white on accent 5.42
+- 背景底纹（v1.3）：全 deck 不铺纯白 / 纯纸色平底，统一由 `scripts/bg.py` 生成 1920×1080 低对比底纹铺在最底层（`art.py add --slide all --back --name bg-…`）。共享 token 仍为 paper `#F7F5F0` / ink `#1A1A1A` / accent `#C4342A`：
+  - 正文页（P2–P9）：`paper` 样式，strength 1.0（暖纸云斑 + 细颗粒 + 极淡纤维；均值几乎不变，起伏约 ±3% 明度）
+  - hero 页（P1 封面 / P10 收束）：`halftone` 样式，`--corner bl`，strength 1.0（左下角渐隐的印刷网点，呼应印刷 / 纸题材，避开文字最密的右侧）
+  - 叠放顺序：先铺 P1/P10 的 `bg-halftone`，再铺全 deck 的 `bg-paper`（`--back` 后放的更靠底，网点浮在纸纹上）；内容图与文字都在它们之上
+  - 对比度复核：paper 底纹最深约 `#E3`（227）、halftone 网点最深约 `#CB`（203），对 ink 黑仍 >12:1、对 16pt 正文 >9:1，正文对比 ≥4.5:1 不破
 
 ## 4. 字体与字号阶梯（v1.1 · 配对 `editorial-song`）
 
@@ -89,6 +94,7 @@
 | P10 | T 位方图 `p10-hand-prints.jpg`（手捏印相，红袖口） | Pexels / Lisa Fotios，`assets/SOURCES.md` | 已落位 |
 
 - 图风：**混合媒介，同一套色温**——2 张 Pexels 实拍（低饱和暖调：纸卷、手与印相）+ 2 张 risograph 编辑插画（暖纸 `#F7F5F0` + 黑墨 + 朱红专色，颗粒与轻微错版）；按 `visuals.md` §3 来源决策表分工：真实物件 / 人手用实拍，抽象概念（四层、五源）用 AI 图；都只做气质与隐喻，不承载数据
+- 背景底纹（`scripts/bg.py`，v1.3 第 7 轮加）：正文页 `bg-paper.png`（1920×1080，paper `#F7F5F0` / ink `#1A1A1A` / accent `#C4342A`，strength 1.0）；P1 / P10 `bg-halftone.png`（`--corner bl`，左下角渐隐网点）；`bg` 命名的背景图由 `audit.py` 单独计数，不计入内容图片，因此图片 4 / 图表 1 / 纯文字页 50% 的口径不变
 - 配额自检（`references/visuals.md`）：≥8 页 deck 主视觉 ≥1 ✓；视觉锚点页 = P1 图 / P3 图 / P4 大字 / P5 图表 / P9 图 / P10 图 → 60% ✓；纯文字页 50%（audit 口径，≤70%）✓；连续纯文字 ≤2 页 ✓（P6–P8 中 P6 为终端面板图示，P7–P8 两页）
 - 图位：P1 `8.45,0,4.883,7.5`（R 窄版）；P3/P9/P10 `9.45,1.95,3.22,3.22`（T 位）；全部 `fit=cover` 用 crop 裁切、不拉伸；每图配 `alt` 文本，P3 / P9 图下不放配文，P10 caption 写「实拍图：… Pexels / Lisa Fotios」，P1 页脚写「封面图 Pexels / Brett Sayles」
 - 实拍统一处理：`treat_photos.py`（原图在 `assets/raw/`）——绿色色相单独去饱和、整体降饱和 0.55、暖调白平衡、色阶黑 20 白 244；不双色调海报化，仍是实拍照片

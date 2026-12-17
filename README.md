@@ -30,6 +30,13 @@
 
 ![示例 deck 封面](docs/demo/preview-cover.png)
 
+## v1.3 新增：背景底纹（不再每页纯白平底）
+
+- **每页都要有底纹**：默认 `fill.solid()` 一个底色铺到底，每页长得一模一样，也是系统输出。`references/visuals.md` 新增 §2b「背景底纹」，全 deck 一律铺程序化纸纹；`design-principles.md` / `style-systems.md` / `anti-slop.md` / `templates/design-system.md` 同步加上背景规则与填写位。
+- **新脚本 `scripts/bg.py`**（仅标准库，零依赖）：四种低对比底纹——`paper` 暖纸纤维（正文页默认）、`halftone` 一角渐隐印刷网点（hero 页）、`grid` 极淡 12 列竖线、`wash` 一角淡彩晕染；1920×1080 一张约 2–5 秒。`--paper / --ink / --accent` 直接抄设计系统 token，`--strength` 控强度，`--corner tl/tr/bl/br` 控着重点。
+- **`scripts/art.py` 支持一次铺全套**：`--slide all` / `1,3,5` / `1-5`；配 `--back --name "bg-paper"` 落到底层。`scripts/audit.py` 识别 `bg` 前缀背景图，不计入内容图片——纯文字页占比（L06）、图片数（L07）照旧诚实。
+- **示例 deck 同步**：`docs/demo/ppt-deai-intro.pptx` 全 deck 铺 `paper` 纸纹，P1 / P10 左下角渐隐 `halftone` 网点，`audit.py` 仍 100/100；`docs/demo/` 过程文档更新到第 7 轮。
+
 ## 为什么值得用
 
 - **规则是带数字的**，不是"要简洁大气"：留白 ≥40%、每页 ≤4 档字号、一页视觉块 3–5、data-ink ≥80%、正文对比度 ≥4.5:1、全 deck 一个 accent、纯文字页 ≤60%。
@@ -63,7 +70,7 @@ python scripts/gorden.py list       # 21 套模板速查
 | 方式 | 命令 | 适合 |
 |---|---|---|
 | git clone | `git clone https://github.com/Transreal-eyes/ppt-deai.git` | 想 `git pull` 持续更新 |
-| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.2.1.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.2.1/ppt-deai-v1.2.1.zip) 解压 | 没装 git |
+| ZIP 包 | 下 [Releases 里的 `ppt-deai-v1.3.0.zip`](https://github.com/Transreal-eyes/ppt-deai/releases/download/v1.3.0/ppt-deai-v1.3.0.zip) 解压 | 没装 git |
 | 只要脚本 | `curl -L -o audit.py https://raw.githubusercontent.com/Transreal-eyes/ppt-deai/main/scripts/audit.py` | 只想扫文件 |
 
 国内网络可用镜像前缀：把 `https://github.com/...` 换成 `https://ghproxy.net/https://github.com/...`。
@@ -74,7 +81,8 @@ python scripts/gorden.py list       # 21 套模板速查
 |---|---|---|
 | `scripts/audit.py` | 仅标准库 | 体检 `.pptx` / `.html` / `.md` / `.txt`：分级命中、版式指标、风险分；`--json` / `--dump-text` |
 | `scripts/fonts.py` | 仅标准库 | `list` 12 套配对 · `plan <id>` 打字体 token · `check deck.pptx` 看用了哪些字、本机缺哪些 · `sources` 开源字体清单 |
-| `scripts/art.py` | python-pptx | `add` 把图按 box 放进指定页（cover/contain 自动裁切，`--scrim` 蒙版，`--back` 置底，`--alt`）· `info` 看每页图片落位 |
+| `scripts/art.py` | python-pptx | `add` 把图按 box 放进指定页（`--slide 1/1,3,5/1-5/all`；cover/contain 自动裁切，`--scrim` 蒙版，`--back` 置底，`--alt`）· `info` 看每页图片落位 |
+| `scripts/bg.py` | 仅标准库 | 背景底纹生成：`list` · `make <paper\|halftone\|grid\|wash> --out assets/bg-paper.png`（`--paper/--ink/--accent/--strength/--corner/--seed`） |
 | `scripts/gorden.py` | 仅标准库 | GordenPPTSkill 底座：`fetch` / `status` / `list` / `show <slug>` / `build <slug> edits.json out.pptx` / `render` |
 
 ```bash
@@ -92,6 +100,11 @@ python scripts/fonts.py check 我的汇报.pptx
 python scripts/art.py add deck.pptx --slide 1 --image assets/cover.png \
     --box 0,0,13.333,7.5 --fit cover --scrim 000000:55
 python scripts/art.py info deck.pptx
+
+# 背景底纹：先生成，再全 deck 铺底
+python scripts/bg.py make paper --paper F7F5F0 --ink 1A1A1A --accent C4342A --out assets/bg-paper.png
+python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png \
+    --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper" --no-backup
 ```
 
 `audit.py` 的输出示例：
@@ -111,7 +124,7 @@ python scripts/art.py info deck.pptx
 
 ```
 ppt-deai/
-├── SKILL.md                    # 主入口：G 生成（7 步，含 Step 1.5 选底座）/ F 修复 + 17 条速查
+├── SKILL.md                    # 主入口：G 生成（7 步，含 Step 1.5 选底座）/ F 修复 + 18 条速查
 ├── docs/
 │   ├── install.md              # 下载与安装教程
 │   ├── usage.md                # 使用教程（含字体、配图、模板底座示例）
@@ -123,14 +136,15 @@ ppt-deai/
 │   ├── anti-slop.md            # 视觉层 AI 味症状表与处方
 │   ├── copy-deai.md            # 文案层规则 + X 级禁改清单
 │   ├── typography.md           # v1.1 字体配对、字号阶梯、装字与可移植
-│   ├── visuals.md              # v1.1–1.2 配图配额、六种图位、生图 prompt、实拍图库、来源台账
+│   ├── visuals.md              # v1.1–1.3 配图配额、六种图位、生图 prompt、实拍图库、背景底纹、来源台账
 │   ├── template-packs.md       # v1.1 GordenPPTSkill 底层模板怎么选 / 怎么接 / 许可
 │   ├── pptx-delivery.md        # PPTX 可编辑性与交付纪律
 │   └── audit-checklist.md      # 红/黄/提示三级终检清单
 ├── scripts/
 │   ├── audit.py                # 零依赖体检脚本
 │   ├── fonts.py                # 字体配对库与字体体检
-│   ├── art.py                  # 配图落位（cover/contain、蒙版、置底）
+│   ├── art.py                  # 配图落位（cover/contain、蒙版、置底、--slide all）
+│   ├── bg.py                   # 背景底纹生成（paper / halftone / grid / wash，零依赖）
 │   └── gorden.py               # GordenPPTSkill 模板底座桥接
 ├── assets/font-pairings.json   # 12 套字体配对数据 + 可装开源字体清单
 ├── templates/design-system.md  # 设计系统模板（含字体三行、图风、图位表）
@@ -140,7 +154,7 @@ ppt-deai/
 
 ## 两条工作流
 
-**G · 生成**：看料（不编造）→ 定叙事（行动式标题、一页一观点）→ 选底座（Gorden 模板或自建版式）→ 三方向门（3 个跨家族方向让用户选，每卡带字体配对与图风）→ 写 `design-system.md` → 逐页做（字体中西分家、配图落位）→ 打磨环（渲染→看→改，≥2 轮）→ 跑 audit ＋ fonts check ＋ 终检清单。
+**G · 生成**：看料（不编造）→ 定叙事（行动式标题、一页一观点）→ 选底座（Gorden 模板或自建版式）→ 三方向门（3 个跨家族方向让用户选，每卡带字体配对与图风）→ 写 `design-system.md` → 逐页做（字体中西分家、配图落位、背景铺底纹）→ 打磨环（渲染→看→改，≥2 轮）→ 跑 audit ＋ fonts check ＋ 终检清单。
 
 **F · 修复**：跑 audit 存 JSON → 出改前报告并**停下等用户回复** → 最小改写（文案→版式→叙事）→ 复测出前后对比。
 

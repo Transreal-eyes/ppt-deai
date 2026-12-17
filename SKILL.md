@@ -1,9 +1,9 @@
 ---
 name: ppt-deai
-description: 给 AI 生成的 PPT 去 AI 味。两种用法——①生成时就避开 AI 味：从素材做出不像 AI 做的原生可编辑 PPTX 或 HTML deck，带字体配对（12 套）与配图能力（图位/生图 prompt/实拍图库/来源台账），可选 GordenPPTSkill 二十套中文模板当底层版式库；②对已有的 .pptx / .html / 大纲文本做体检、改前报告与最小改写。覆盖文案、版式、叙事、交付四层，附零依赖审计脚本 scripts/audit.py。触发词：去PPT味、PPT去AI味、AI做的PPT太假、PPT太人机、配图、字体、PPT改文案、PPT版式优化、deck、幻灯片、汇报材料。
+description: 给 AI 生成的 PPT 去 AI 味。两种用法——①生成时就避开 AI 味：从素材做出不像 AI 做的原生可编辑 PPTX 或 HTML deck，带字体配对（12 套）、配图能力（图位/生图 prompt/实拍图库/来源台账）与程序化背景底纹（纸纹/网点/网格/淡彩，告别纯白平底），可选 GordenPPTSkill 二十套中文模板当底层版式库；②对已有的 .pptx / .html / 大纲文本做体检、改前报告与最小改写。覆盖文案、版式、叙事、交付四层，附零依赖审计脚本 scripts/audit.py。触发词：去PPT味、PPT去AI味、AI做的PPT太假、PPT太人机、配图、字体、背景、纯白、PPT改文案、PPT版式优化、deck、幻灯片、汇报材料。
 metadata:
-  version: "1.2.1"
-  origin: 融合自 power-design / huashu-design / ppt-master / dsh-guizang-design / lieflat-less-ai-tone；v1.1 接入 GordenPPTSkill 作为可选底层模板底座；v1.2 补实拍/图库配图规范与示例 deck，详见 NOTICE.md
+  version: "1.3.0"
+  origin: 融合自 power-design / huashu-design / ppt-master / dsh-guizang-design / lieflat-less-ai-tone；v1.1 接入 GordenPPTSkill 作为可选底层模板底座；v1.2 补实拍/图库配图规范与示例 deck；v1.3 补背景底纹生成（scripts/bg.py）与全套背景规则，详见 NOTICE.md
 ---
 
 # PPT 去 AI 味
@@ -61,7 +61,7 @@ AI 味不是"丑"，是**默认值**：不主动做选择，模型就会滑回�
 - 降级（上下文或预算吃紧）：1 个主方向 ＋ 2 个一句话备选，也照样让用户选。
 
 **Step 3 · 先把设计系统写下来**
-复制 `templates/design-system.md` → 项目根 `design-system.md`，填完再动手：色（≤3 色＋中性色，只有一个 accent）、**字（`python scripts/fonts.py plan <id>` 的 display / body / mono 三行 ＋ 5 档字号阶梯）**、网格（12 列 + 8pt 间距）、节奏（hero 页与普通页交替）、**图（图风一句 + 每页图位表：F/R/S/B/T/W + 来源：实拍 / 生成 / 图表 / 图示）**。系统里每个数都要过 `references/design-principles.md` 与 `typography.md`、`visuals.md` 的硬指标。
+复制 `templates/design-system.md` → 项目根 `design-system.md`，填完再动手：色（≤3 色＋中性色，只有一个 accent）、**背景底纹（`bg.py` 样式：paper / halftone / grid / wash + 强度 + 铺在哪些页，不许留纯白平底）**、**字（`python scripts/fonts.py plan <id>` 的 display / body / mono 三行 ＋ 5 档字号阶梯）**、网格（12 列 + 8pt 间距）、节奏（hero 页与普通页交替）、**图（图风一句 + 每页图位表：F/R/S/B/T/W + 来源：实拍 / 生成 / 图表 / 图示）**。系统里每个数都要过 `references/design-principles.md` 与 `typography.md`、`visuals.md` 的硬指标。
 
 **Step 4 · 逐页做（带配图）**
 - 按叙事角色挑版式，每页版式应不同。不默认"大标题＋副标题＋三卡片"。
@@ -69,6 +69,7 @@ AI 味不是"丑"，是**默认值**：不主动做选择，模型就会滑回�
 - 写文案时同步过 `references/copy-deai.md` 的红线。
 - **字体**：display 与 body 分两套写（`a:latin` 西文字体、`a:ea` 中文字体，见 `typography.md` §3）；同一页不出现第三种字体声音。
 - **配图**：按 `visuals.md` 的配额（≥8 页 deck：主视觉 ≥1、有视觉锚点的页 ≥40%、纯文字页 ≤60%、不连排 3 页纯文字）。真实对象找实拍/截图（实拍/图库按 `visuals.md` 取材、统一调色，图注写「实拍图：… Pexels / 作者」），抽象概念走 AI 生图（六段式 prompt + 全 deck 同一图风），数据走原生图表，流程走原生图示。图片进 pptx 一律用 `python scripts/art.py add … --box …`（cover 自动裁切，不拉伸；叠字加 `--scrim`）；每张外部图登记进 `assets/SOURCES.md`。
+- **背景**：**每一页都要有底纹，不留默认纯白 / 纯纸色平底**。用 `python scripts/bg.py make <paper|halftone|grid|wash> --paper <底色> --ink <墨色> --accent <强调色> --out assets/bg-xxx.png` 生成（纯标准库，1920×1080 一张 2–5 秒）；hero 页可换 `halftone --corner bl` 或 `wash` 换气口，正文页用 `paper`。落位：`python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper"`，hero 专用底先放、全 deck 纸纹后放（后放的更靠底）。底纹只做质感：对比极低（±3–5% 明度）、同色系、不抢字；正文对比度仍需 ≥4.5:1。背景图 `name` 必须以 `bg` 开头（`audit.py` 据此不算内容图片，也不影响纯文字页占比）；程序化底纹同样登记进 `assets/SOURCES.md`。详见 `visuals.md` §2b。
 - 产出原生可编辑 `.pptx`（或 HTML deck），遵守 `references/pptx-delivery.md`：真文本框、真形状、真图表，不交付整页截图。
 
 **Step 5 · 打磨环（渲染 → 看 → 改）**
@@ -105,7 +106,7 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 
 ---
 
-## 最锋利 17 条（速查）
+## 最锋利 18 条（速查）
 
 **文案**
 1. 删"不是……而是……""你以为……其实……"，直接下判断。
@@ -124,11 +125,12 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 12. 不让 Inter / Roboto / Arial / Fraunces / Space Grotesk 当默认答案；用有特点的 display＋body 配对（`typography.md` 的 12 套里选，别再全 deck 一个黑体）。
 13. 不用"全大写小标签 ＋ A·B·C 中点 ＋ 01/02/03"当装饰（除非内容真是序列）。
 14. 一页图都不长＝系统输出；≥8 页 deck 要有主视觉，≥40% 的页有视觉锚点，纯文字页 ≤60%；图用 `art.py` cover 裁切，不拉伸。
+15. 背景不留纯白平底：全 deck 铺 `bg.py` 纸纹（paper），hero 页可换 `halftone --corner bl` / `wash` 拉开节奏；`art.py --slide all --back --name bg-…` 落位，底纹 ±3–5% 明度、同色系、不压字。
 
 **叙事与交付**
-15. 每页标题写成结论句（行动式标题），不是"背景 / 方案 / 总结"。
-16. 不做整页截图式假 PPT；原生文本框 / 形状 / 图表可编辑；交付前渲染逐页检查。
-17. 字体名要装在目标机器上：交付前 `fonts.py check`，✗ 的换本机同气质字体或附安装说明。
+16. 每页标题写成结论句（行动式标题），不是"背景 / 方案 / 总结"。
+17. 不做整页截图式假 PPT；原生文本框 / 形状 / 图表可编辑；交付前渲染逐页检查。
+18. 字体名要装在目标机器上：交付前 `fonts.py check`，✗ 的换本机同气质字体或附安装说明。
 
 ---
 
@@ -136,7 +138,7 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 
 | 文件 | 什么时候必须有 |
 |---|---|
-| `design-system.md` | 动手设计前（含字体配对三行、图风、图位表） |
+| `design-system.md` | 动手设计前（含字体配对三行、背景底纹、图风、图位表） |
 | `direction-approved.md` | 三方向门之后（记用户选择原话；跳过写理由） |
 | `assets/SOURCES.md` | 用了任何外部图片 / 生成图 / Gorden 模板时 |
 | `audit-before.json` / `audit-after.json` | 修复模式的改前 / 改后 |
@@ -151,13 +153,14 @@ python <SKILL_ROOT>/scripts/fonts.py check <最终文件>
 | 视觉层 AI 味症状表与处方 | `references/anti-slop.md` |
 | 文案层去 AI 味规则（含 X 级禁改清单） | `references/copy-deai.md` |
 | **字体配对、装字、可移植、字号阶梯** | `references/typography.md` ＋ `assets/font-pairings.json` |
-| **配图配额、六种图位、生图 prompt、实拍图库、来源台账** | `references/visuals.md` |
+| **配图配额、六种图位、生图 prompt、实拍图库、来源台账、背景底纹** | `references/visuals.md` |
 | **GordenPPTSkill 21 套底层模板怎么选、怎么接、许可边界** | `references/template-packs.md` |
 | PPTX 交付与可编辑性纪律 | `references/pptx-delivery.md` |
 | 终检清单（红 / 黄 / 提示分级） | `references/audit-checklist.md` |
 | 零依赖审计脚本（.pptx / .html / .md / .txt） | `scripts/audit.py` |
 | 字体列表 / 字体体检 | `scripts/fonts.py` |
-| 配图落位（cover/contain、蒙版、底层） | `scripts/art.py`（需 python-pptx） |
+| 配图落位（cover/contain、蒙版、底层、`--slide all`） | `scripts/art.py`（需 python-pptx） |
+| 背景底纹生成（纸纹 / 网点 / 网格 / 淡彩，纯标准库） | `scripts/bg.py` |
 | 底层模板桥接（fetch / list / show / build） | `scripts/gorden.py` |
 | 设计系统模板 | `templates/design-system.md` |
 | 跑通的示例 deck（10 页，实拍 + AI 混合配图，体检 100） | `docs/demo/README.md` |

@@ -8,8 +8,10 @@
   python scripts/art.py add deck.pptx --slide 1 --image cover.jpg --box 0,0,13.333,7.5
   python scripts/art.py add deck.pptx --slide 4 --image p4.png --box 8.2,1.9,4.4,3.6 --fit contain --back
   python scripts/art.py add deck.pptx --slide 1 --image cover.jpg --box 0,0,13.333,7.5 --scrim 000000:55
+  python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png --box 0,0,13.333,7.5 --back
   python scripts/art.py info deck.pptx
 
+--slide 支持 1 / 1,3,5 / 1-5 / all（铺全套背景底纹用 all）。
 坐标单位是英寸（幻灯片 16:9 = 13.333 x 7.5）。--out 不传则原地改（先自动备份 .bak.pptx）。
 """
 from __future__ import annotations
@@ -56,23 +58,34 @@ def _add_scrim(slide, left, top, width, height, hexcolor: str, transparency: int
     return shp
 
 
-def cmd_add(args):
-    src = Path(args.deck)
-    if not src.exists():
-        sys.exit("找不到 deck: %s" % src)
-    img = Path(args.image)
-    if not img.exists():
-        sys.exit("找不到图片: %s" % img)
-    out = Path(args.out) if args.out else src
-    if out == src and not args.no_backup:
-        bak = src.with_suffix(src.suffix + ".bak.pptx")
-        shutil.copyfile(src, bak)
+def _parse_slides(text: str, total: int):
+    """--slide 1 / 3 / '1,3,5' / '1-4' / all"""
+    t = str(text).strip().lower()
+    if t == "all":
+        return list(range(1, total + 1))
+    out = []
+    for part in t.replace("，", ",").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        if "-" in part:
+            a, _, b = part.partition("-")
+            try:
+                out.extend(range(int(a), int(b) + 1))
+            except ValueError:
+                sys.exit("--slide 解析失败：%s（支持 1 / 1,3,5 / 1-5 / all）" % text)
+        else:
+            try:
+                out.append(int(part))
+            except ValueError:
+                sys.exit("--slide 解析失败：%s（支持 1 / 1,3,5 / 1-5 / all）" % text)
+    out = sorted(set(out))
+    if not out or out[0] < 1 or out[-1] > total:
+        sys.exit("--slide 超范围：这份 deck 只有 %d 页" % total)
+    return out
 
-    prs = Presentation(str(src))
-    if args.slide < 1 or args.slide > len(prs.slides):
-        sys.exit("--slide 超范围：这份 deck 只有 %d 页" % len(prs.slides))
-    slide = prs.slides[args.slide - 1]
-    l_in, t_in, w_in, h_in = _parse_box(args.box)
+
+def _place(slide, img, args, l_in, t_in, w_in, h_in):
     left, top, width, height = Inches(l_in), Inches(t_in), Inches(w_in), Inches(h_in)
 
     # 先无尺寸加入，读原始宽高比
@@ -132,11 +145,34 @@ def cmd_add(args):
         trans = int(trans) if trans else 45
         _add_scrim(slide, left, top, width, height, color, trans)
 
+    return pic
+
+
+def cmd_add(args):
+    src = Path(args.deck)
+    if not src.exists():
+        sys.exit("找不到 deck: %s" % src)
+    img = Path(args.image)
+    if not img.exists():
+        sys.exit("找不到图片: %s" % img)
+    out = Path(args.out) if args.out else src
+    if out == src and not args.no_backup:
+        bak = src.with_suffix(src.suffix + ".bak.pptx")
+        shutil.copyfile(src, bak)
+
+    prs = Presentation(str(src))
+    targets = _parse_slides(args.slide, len(prs.slides))
+    l_in, t_in, w_in, h_in = _parse_box(args.box)
+
+    for num in targets:
+        slide = prs.slides[num - 1]
+        pic = _place(slide, img, args, l_in, t_in, w_in, h_in)
+        print("OK  slide=%d  %s  fit=%s  box=%s  -> %s" % (num, img.name, args.fit, args.box, out))
+        print("    落位：left=%.2f top=%.2f w=%.2f h=%.2f in  crop(l,r,t,b)=(%.2f, %.2f, %.2f, %.2f)" % (
+            pic.left / 914400, pic.top / 914400, pic.width / 914400, pic.height / 914400,
+            pic.crop_left, pic.crop_right, pic.crop_top, pic.crop_bottom))
+
     prs.save(str(out))
-    print("OK  slide=%d  %s  fit=%s  box=%s  -> %s" % (args.slide, img.name, args.fit, args.box, out))
-    print("    落位：left=%.2f top=%.2f w=%.2f h=%.2f in  crop(l,r,t,b)=(%.2f, %.2f, %.2f, %.2f)" % (
-        pic.left / 914400, pic.top / 914400, pic.width / 914400, pic.height / 914400,
-        pic.crop_left, pic.crop_right, pic.crop_top, pic.crop_bottom))
 
 
 def cmd_info(args):
@@ -159,7 +195,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("add")
     a.add_argument("deck")
-    a.add_argument("--slide", type=int, required=True)
+    a.add_argument("--slide", required=True, help="页码：1 / 1,3,5 / 1-5 / all")
     a.add_argument("--image", required=True)
     a.add_argument("--box", required=True, help="左,上,宽,高（英寸）")
     a.add_argument("--fit", choices=["cover", "contain"], default="cover")

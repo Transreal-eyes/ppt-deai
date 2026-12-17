@@ -230,7 +230,46 @@ python scripts/fonts.py check 骨架.pptx              # 模板多半全篇微�
 
 ### 4. 示例 deck：`docs/demo/`
 
-想先看成品长什么样：[docs/demo/ppt-deai-intro.pptx](demo/ppt-deai-intro.pptx)——10 页项目介绍，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生条形图，`audit.py` 100/100。配套 [design-system.md](demo/design-system.md)、[SOURCES.md](demo/SOURCES.md)、[polish-log.md](demo/polish-log.md) 展示了从设计系统到 6 轮打磨环的全过程，说明见 [demo/README.md](demo/README.md)。
+想先看成品长什么样：[docs/demo/ppt-deai-intro.pptx](demo/ppt-deai-intro.pptx)——10 页项目介绍，2 张 Pexels 实拍 + 2 张 AI riso 插画 + 1 张原生条形图，全 deck 铺程序化纸纹底（P1 / P10 左下角渐隐网点），`audit.py` 100/100。配套 [design-system.md](demo/design-system.md)、[SOURCES.md](demo/SOURCES.md)、[polish-log.md](demo/polish-log.md) 展示了从设计系统到 7 轮打磨环的全过程，说明见 [demo/README.md](demo/README.md)。
+
+### 5. 背景底纹：别让每页都是纯白平底（v1.3）
+
+对话里这样说：
+
+```text
+用 ppt-deai 给 @季度汇报.pptx 加背景质感，现在每页都是白底，太像系统生成的。
+```
+
+Agent 的动作（详见 `references/visuals.md` §2b）：
+
+1. **判断**：纯平底（默认纯白或单一纸色）= 每页长得一样，补底纹只加一张底层图，不动版式与文字。
+2. **生成**（`scripts/bg.py`，纯标准库，零依赖；一张 1920×1080 约 2–5 秒）：
+
+   ```bash
+   python scripts/bg.py list
+   python scripts/bg.py make paper    --paper F7F5F0 --ink 1A1A1A --accent C4342A --strength 1.0 --out assets/bg-paper.png
+   python scripts/bg.py make halftone --paper F7F5F0 --ink 1A1A1A --accent C4342A --corner bl --out assets/bg-halftone.png
+   ```
+
+   | 样式 | 观感 | 铺哪 |
+   |---|---|---|
+   | `paper` | 暖纸云斑 + 细颗粒 + 极淡纤维 | 正文页，全 deck 打底 |
+   | `halftone` | 纸纹 + 一角渐隐网点（`--corner tl/tr/bl/br`） | 封面 / 收束等 hero 页 |
+   | `grid` | 纸纹 + 极淡 12 列竖线 | 瑞士风 / 数据页 |
+   | `wash` | 纸纹 + 一角极淡 accent 晕染（alpha ≤8%） | 想带主题色温度的内容页 |
+
+3. **落位**（`--slide all`，背景图 `name` 以 `bg` 开头）：
+
+   ```bash
+   # 先放 hero 专用底，再给全 deck 铺纸纹（--back 每次插到最底层，后放的更靠底）
+   python scripts/art.py add deck.pptx --slide 1,10 --image assets/bg-halftone.png \
+       --box 0,0,13.333,7.5 --fit cover --back --name "bg-halftone" --no-backup
+   python scripts/art.py add deck.pptx --slide all --image assets/bg-paper.png \
+       --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper" --no-backup
+   ```
+
+4. **纪律**：纹理起伏 ±3–5% 明度；同色系（用 design-system 的 paper / ink / accent）；正文对比仍 ≥4.5:1；网点 / 晕染只在一角渐隐，避开文字最密的一角。背景图 `name` 以 `bg` 开头，`audit.py` 不计入内容图片，纯文字页占比与图片数照旧诚实。
+5. **登记**：写进 `design-system.md` §7「背景底纹」，`assets/SOURCES.md` 记 `程序化生成 · scripts/bg.py · 自有 · 参数`。
 
 ---
 

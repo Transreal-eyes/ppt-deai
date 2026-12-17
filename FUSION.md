@@ -38,6 +38,11 @@
 - **配图系统**：`references/visuals.md`（配额、六种图位及英寸坐标、来源决策表、AI 生图六段式 prompt 与四个图位模板、素材台账、自检）+ `scripts/art.py`（cover/contain 自动裁切落位、蒙版压字、放底层、alt 文本）。
 - **模板底座桥接**：`scripts/gorden.py` + `references/template-packs.md`（含许可边界）；`SKILL.md` 新增 Step 1.5，速查 15 条扩成 17 条（第 12、14、17 条为字体与配图）。
 
+## v1.3 的新增
+
+- **背景底纹系统**（原创）：`scripts/bg.py` 生成 `paper` / `halftone` / `grid` / `wash` 四种低对比底纹（纯标准库）；`references/visuals.md` §2b 规定每页都要有底纹、强度纪律（±3–5% 明度、同色系、正文对比 ≥4.5:1）与 `bg` 命名；`scripts/art.py` `--slide all` 一次铺全套并置底；`scripts/audit.py` 按 `bg` 名排除背景图，保持 L06 / L07 口径诚实。
+- 同步改 `style-systems.md`（纯净底色 ≠ 纯白平底）、`design-principles.md`、`anti-slop.md`、`templates/design-system.md`、`SKILL.md` 速查 18 条；示例 deck 实铺纸纹 + hero 网点，`audit.py` 仍 100/100。
+
 ## v1.2 的新增
 
 - **实拍 / 图库配图流程**：`references/visuals.md` §3 补「实拍 / 图库照片（Pexels 等）：取材、统一处理、署名」——按题材搜物件与动作、同一套低饱和暖调参数、图注写「实拍图：… Pexels / 作者」、`assets/SOURCES.md` 实拍与 AI 分表。

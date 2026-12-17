@@ -70,6 +70,11 @@
 
 ## 7. 图像与素材
 
+- **背景底纹（`scripts/bg.py`，必填——每页都不留纯白平底）**：
+  - 正文页：`{paper}` ｜ strength `{1.0}` ｜ 参数 `--paper #… --ink #… --accent #…`
+  - hero 页（页码 + 样式）：`{P1 / P10：halftone --corner bl；P4：wash --corner tr；无}`
+  - 落位：`art.py add … --slide all --image assets/bg-paper.png --box 0,0,13.333,7.5 --fit cover --back --name "bg-paper"`（背景图 `name` 以 `bg` 开头，audit 不计入内容图片）
+  - 纪律：纹理 ±3–5% 明度、同色系、正文对比 ≥4.5:1、网点 / 晕染只在角落渐隐
 - 图风（全 deck 一句话，AI 图 / 实拍统一）：{编辑纪实摄影 / 丝网版画 / 细线几何插画 / 水彩 / 3D 哑光 / 无}
 - 配额自检：主视觉 {1} ｜ 有视觉锚点的页 {≥40%} ｜ 纯文字页 {≤60%} ｜ 连续纯文字页 ≤2
 
